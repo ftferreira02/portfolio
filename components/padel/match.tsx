@@ -16,8 +16,11 @@ export function PadelMatch() {
     const element = root.current;
     async function start() {
       try {
+        // The modelled players download alongside the engine; if they fail, the match uses its built-in ones.
+        const cast = import("@/lib/padel/cast").then(({ loadCast }) => loadCast()).catch(() => null);
         const { mountMatch } = await import("@/lib/padel/engine");
         await document.fonts.ready;
+        const castModels = await cast;
         if (cancelled || !element) return;
         dispose = mountMatch(element, matchStory, {
           email: site.email,
@@ -27,6 +30,7 @@ export function PadelMatch() {
           autoServe: new URLSearchParams(window.location.search).has("serve"),
           // Any other arrival (Back from a project page, the header switch) picks up the rally where it stopped.
           resume: !new URLSearchParams(window.location.search).has("serve"),
+          cast: castModels,
           onError: () => { if (!cancelled) setStatus("error"); },
         });
         setStatus("ready");
