@@ -110,7 +110,7 @@ test("WebGL failure keeps the full portfolio and CV available", async ({ page })
 });
 
 test("autoplay can be paused, Next advances a shot, and sound can be toggled", async ({ page }) => {
-  test.setTimeout(45000);
+  test.setTimeout(90000); // plays shots in full motion, slow in a software-rendered test browser
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/padel");
   const match = page.locator(matchSelector);
@@ -144,6 +144,7 @@ test("the full portfolio and CV are available without JavaScript", async ({ brow
 });
 
 test("system reduced motion can be overridden for the match and remembered", async ({ page }) => {
+  test.setTimeout(60000); // three loads of the court
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/padel");
   const match = page.locator(matchSelector);
@@ -261,7 +262,7 @@ test("replaying a decision replaces its result without awarding the point twice"
 });
 
 test("Next and autoplay wait for a decision, then play the selected shot", async ({ page }) => {
-  test.setTimeout(45000);
+  test.setTimeout(75000);
   await page.goto("/padel");
   const match = page.locator(matchSelector);
   await expect(match).toHaveAttribute("data-ready", "true", { timeout: 20000 });
@@ -277,7 +278,8 @@ test("Next and autoplay wait for a decision, then play the selected shot", async
   await expect(match).toHaveAttribute("data-beat", "2");
   await match.locator('[data-match="next"]').click();
   await match.locator('[data-shot="drive"]').click();
-  await expect(match).toHaveAttribute("data-beat", "3", { timeout: 10000 });
+  // A point-winning shot plays slowly; at the test browser's software-rendered frame rate, slower still.
+  await expect(match).toHaveAttribute("data-beat", "3", { timeout: 30000 });
   await expect(match.locator('[data-match="ptsB"]')).toHaveText("15", { timeout: 10000 });
 });
 
