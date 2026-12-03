@@ -25,6 +25,8 @@ export function PadelMatch() {
           projectNames: crowdSigns,
           // Arriving from the Serve button on the home page plays the first serve.
           autoServe: new URLSearchParams(window.location.search).has("serve"),
+          // Any other arrival (Back from a project page, the header switch) picks up the rally where it stopped.
+          resume: !new URLSearchParams(window.location.search).has("serve"),
           onError: () => { if (!cancelled) setStatus("error"); },
         });
         setStatus("ready");

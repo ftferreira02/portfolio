@@ -75,6 +75,8 @@ test("client navigation unmounts the court and a return visit starts a fresh mat
 });
 
 test("narrow courts and all captions stay inside the viewport", async ({ page }) => {
+  // Each viewport starts a fresh match instead of resuming the previous one.
+  await page.addInitScript(() => sessionStorage.removeItem("padel:resume"));
   test.setTimeout(60000);
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const width of [320, 390, 768]) {
@@ -205,6 +207,40 @@ test("losing every choice still reveals every caption, contact, and a replay", a
   await expect(match).toHaveAttribute("data-pending-choice", "tools");
 });
 
+test("a project link leaves the match and both ways back resume the same shot and choices", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/padel");
+  const match = page.locator(matchSelector);
+  await expect(match).toHaveAttribute("data-ready", "true", { timeout: 20000 });
+  await advanceMatch(page);
+  await advanceMatch(page);
+  await match.locator('[data-shot="drive"]').click(); // lose the first point
+  for (let beat = 4; beat <= 8; beat++) {
+    await advanceMatch(page);
+    await expect(match).toHaveAttribute("data-beat", String(beat));
+  }
+  await expect(match.locator('[data-match="ptsB"]')).toHaveText("15");
+  await match.getByRole("link", { name: "Explore MEMORIA" }).click();
+  await expect(page).toHaveURL("/projects/memoria");
+
+  await page.getByRole("link", { name: "← Back to the match, point 3" }).click();
+  await expect(match).toHaveAttribute("data-ready", "true", { timeout: 20000 });
+  await expect(match).toHaveAttribute("data-beat", "8");
+  await expect(match.locator('[data-match="ptsB"]')).toHaveText("15");
+
+  await match.getByRole("link", { name: "Explore MEMORIA" }).click();
+  await expect(page).toHaveURL("/projects/memoria");
+  await page.goBack();
+  await expect(match).toHaveAttribute("data-ready", "true", { timeout: 20000 });
+  await expect(match).toHaveAttribute("data-beat", "8");
+
+  // Serve on the home page still starts a fresh match.
+  await page.goto("/");
+  await page.getByRole("link", { name: /^Serve/ }).click();
+  await expect(match).toHaveAttribute("data-ready", "true", { timeout: 20000 });
+  await expect(match).toHaveAttribute("data-beat", "0");
+});
+
 test("replaying a decision replaces its result without awarding the point twice", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/padel");
@@ -246,6 +282,8 @@ test("Next and autoplay wait for a decision, then play the selected shot", async
 });
 
 test("the court, controls and shot choices stay in the viewport without scrolling", async ({ page }) => {
+  // Each viewport starts a fresh match instead of resuming the previous one.
+  await page.addInitScript(() => sessionStorage.removeItem("padel:resume"));
   test.setTimeout(120000);
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const [width, height] of [[1536, 704], [1366, 768], [2000, 920], [390, 844], [320, 568], [844, 390]]) {

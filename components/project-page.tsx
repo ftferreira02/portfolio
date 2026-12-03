@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Project } from "@/content/projects";
 import { projects } from "@/content/projects";
 import { Contents, MobileContents } from "./contents";
+import { MatchReturn } from "./match-return";
 
 const link = "underline underline-offset-4 hover:text-accent";
 
@@ -11,9 +12,12 @@ export function ProjectPage({ project, children }: { project: Project; children:
   return (
     <article className="mx-auto max-w-6xl px-4 sm:px-6">
       <header className="pt-5 md:pt-11">
-        <Link href="/#work" className="inline-flex min-h-11 items-center text-meta text-muted underline-offset-4 hover:text-text hover:underline">
-          All work
-        </Link>
+        <div className="flex flex-wrap items-center gap-x-6">
+          <Link href="/#work" className="inline-flex min-h-11 items-center text-meta text-muted underline-offset-4 hover:text-text hover:underline">
+            All work
+          </Link>
+          <MatchReturn />
+        </div>
         <h1 className="mt-2 font-display text-[clamp(2.5rem,6vw,4.4rem)] leading-[1.04] font-medium tracking-[-0.02em]">
           {project.title}
         </h1>
