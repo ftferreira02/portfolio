@@ -50,6 +50,7 @@ test('scene follows explicit and system themes while captions are static', async
 });
 
 test('bonus ends with numeric score and partner result', async ({page}) => {
+  test.setTimeout(90000); // clicks through all 25 shots
   await page.emulateMedia({reducedMotion: 'reduce'});
   await page.goto('/padel');
   const match = page.locator('.padel-match');
@@ -67,6 +68,7 @@ test('bonus ends with numeric score and partner result', async ({page}) => {
 });
 
 test('losing the tie-break finish keeps the bonus and scores it to the opponents', async ({page}) => {
+  test.setTimeout(90000); // clicks through all 25 shots
   await page.emulateMedia({reducedMotion: 'reduce'});
   await page.goto('/padel');
   const match = page.locator('.padel-match');
