@@ -6,5 +6,5 @@ export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
 export default function Image() {
-  return ogImage({ title: `${site.headline}\n${site.tagline}`, subtitle: "Frontend developer in Aveiro, Portugal." });
+  return ogImage({ title: site.name, subtitle: site.role });
 }
