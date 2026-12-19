@@ -184,8 +184,20 @@ p {
   --accent-strong: #ffffff;
   --line: rgb(255 255 255 / 0.55);
   --soft: rgb(255 255 255 / 0.14);
-  background: linear-gradient(105deg, #3d6db5 0 63%, #2f5797 63% 100%);
+  background: linear-gradient(105deg, var(--band-a, #3d6db5) 0 63%, var(--band-b, #2f5797) 63% 100%);
   color: var(--text);
+}
+
+/* In dark mode the same diagonal in deep navy, so the band doesn't glare against the dark page. */
+:root[data-theme="dark"] .contact-band {
+  --band-a: #233a63;
+  --band-b: #1b2e50;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .contact-band {
+    --band-a: #233a63;
+    --band-b: #1b2e50;
+  }
 }
 
 .link-underline {
