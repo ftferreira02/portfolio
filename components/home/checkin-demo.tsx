@@ -155,7 +155,7 @@ export function CheckinDemo() {
   const justScanned = phase.kind === "ok" ? phase.person.id : null;
 
   return (
-    <div ref={box} className="min-w-0 rounded-[20px] border border-line bg-card p-3 tabular-nums">
+    <div ref={box} className="min-w-0 rounded-card border border-line bg-card p-3 tabular-nums">
       <div className="mb-3 flex items-baseline justify-between gap-3 text-sm">
         <span className="font-medium">Git workshop, at the door</span>
         <span className="text-muted">
@@ -165,10 +165,10 @@ export function CheckinDemo() {
 
       <div className="grid grid-cols-[minmax(0,2fr)_minmax(0,3fr)] items-start gap-3 sm:gap-4">
         {/* The scanner */}
-        <div className="scanner relative aspect-square overflow-hidden rounded-xl bg-soft">
+        <div className="scanner relative aspect-square overflow-hidden rounded-small bg-soft">
           {phase.kind === "scan" ? (
             <>
-              <div className="scan-code absolute inset-[16%] overflow-hidden rounded-md">
+              <div className="scan-code absolute inset-[16%] overflow-hidden rounded-small">
                 <Code seed={people.indexOf(phase.person) + 1} />
               </div>
               <span className="scan-line" />
@@ -200,7 +200,7 @@ export function CheckinDemo() {
               return (
                 <div
                   key={p.id}
-                  className={`board-row absolute inset-x-0 top-0 flex items-center gap-2 rounded-lg px-2 text-sm ${justScanned === p.id ? "bg-chip" : ""}`}
+                  className={`board-row absolute inset-x-0 top-0 flex items-center gap-2 rounded-small px-2 text-sm ${justScanned === p.id ? "bg-chip" : ""}`}
                   style={{ height: ROW - 4, transform: `translateY(${rank * ROW}px)`, zIndex: justScanned === p.id ? 1 : 0 }}
                 >
                   <span className="w-4 shrink-0 text-muted">{rank + 1}</span>
@@ -229,7 +229,7 @@ export function CheckinDemo() {
         <button
           type="button"
           onClick={() => (playing ? stop() : play(true))}
-          className="shrink-0 rounded-[10px] border border-line px-3 py-1 transition-colors hover:text-text"
+          className="shrink-0 rounded-full border border-line px-3 py-1 transition-colors hover:text-text"
         >
           {playing ? "Pause scanning" : finished ? (started ? "Scan again" : "Scan") : "Restart scanning"}
         </button>

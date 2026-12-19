@@ -26,7 +26,7 @@ export function Oid4vciClaim() {
     <DiagramPanel caption="Wallet providers sit behind one interface, so a student can claim with Triveria or TechMinho. Offers that are not claimed in time are marked as expired.">
       <ol data-diagram-phone className="list-decimal space-y-3 pl-5 text-sm leading-relaxed marker:text-muted sm:hidden">
         {messages.map((message) => <li key={message.text} className="pl-1">
-          <div className="rounded-lg border border-line bg-bg px-3 py-2.5">
+          <div className="rounded-small border border-line bg-bg px-3 py-2.5">
             <p className="text-sm font-medium text-text">{actorName(message.from)} → {actorName(message.to)}:</p>
             <p className="text-sm text-muted">{message.text}</p>
           </div>

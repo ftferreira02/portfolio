@@ -87,6 +87,9 @@
   --text-meta: 0.9375rem;
   --text-meta--line-height: 1.5;
   --ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* Three corner radii: small (chips, inputs, inner panels), card (demos, panels), full (buttons, tags). */
+  --radius-small: 6px;
+  --radius-card: 12px;
 }
 
 /* ---------- Base ---------- */
@@ -106,7 +109,13 @@ body {
 :focus-visible {
   outline: 3px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 4px;
+}
+
+/* Rounds the ring on plain links; in the base layer so an element's own radius (rounded-*, .btn-primary) wins. */
+@layer base {
+  :focus-visible {
+    border-radius: var(--radius-small);
+  }
 }
 
 ::selection {
@@ -134,7 +143,7 @@ p {
   align-items: center;
   min-height: 50px;
   padding: 0 28px;
-  border-radius: 10px;
+  border-radius: 999px;
   background: var(--accent);
   color: var(--on-accent);
   font-size: 1rem;
@@ -281,7 +290,7 @@ p {
   font-size: 0.9em;
   background: var(--soft);
   padding: 0.1em 0.35em;
-  border-radius: 4px;
+  border-radius: var(--radius-small);
 }
 .prose > table {
   width: 100%;
@@ -306,7 +315,7 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  border-radius: 6px;
+  border-radius: var(--radius-small);
   background: var(--chip);
   color: var(--text);
   padding: 3px 4px 3px 10px;
@@ -318,7 +327,7 @@ p {
 .demo-chip button {
   width: 24px;
   height: 24px;
-  border-radius: 4px;
+  border-radius: 999px;
   color: var(--text-muted);
 }
 .demo-chip button:hover {
@@ -337,7 +346,7 @@ p {
   position: relative;
   aspect-ratio: 1;
   overflow: hidden;
-  border-radius: 6px;
+  border-radius: var(--radius-small);
   transition:
     opacity 0.35s,
     filter 0.35s,
@@ -385,7 +394,7 @@ p {
 /* ---------- Home: import demo ---------- */
 .badge {
   display: inline-block;
-  border-radius: 6px;
+  border-radius: var(--radius-small);
   padding: 0 8px;
   font-size: 0.8125rem;
   font-weight: 500;
@@ -549,7 +558,7 @@ p {
   overflow: hidden;
   isolation: isolate;
   aspect-ratio: 16 / 10;
-  border-radius: 14px;
+  border-radius: var(--radius-card);
   background: #0a0f24;
   color: #0b1020;
   box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);

@@ -54,7 +54,7 @@ export function Contents({ sections }: { sections: string[] }) {
 export function MobileContents({ sections }: { sections: string[] }) {
   return (
     <NavDisclosure
-      className="mt-6 rounded-xl border border-line xl:hidden"
+      className="mt-6 rounded-card border border-line xl:hidden"
       summaryClassName="cursor-pointer px-4 py-3 font-medium marker:text-accent"
       summary="On this page"
     >

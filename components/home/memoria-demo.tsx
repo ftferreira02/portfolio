@@ -273,12 +273,12 @@ export function MemoriaDemo() {
   }
 
   return (
-    <div ref={box} onFocusCapture={onFocusCapture} className="w-full rounded-[22px] border border-line bg-card p-3.5">
+    <div ref={box} onFocusCapture={onFocusCapture} className="w-full rounded-card border border-line bg-card p-3.5">
       <form
         role="search"
         aria-label="MEMORIA demo"
         onSubmit={submit}
-        className="flex items-center gap-2.5 rounded-lg border-[1.5px] border-line bg-bg py-1 pr-1 pl-3 focus-within:border-accent"
+        className="flex items-center gap-2.5 rounded-small border-[1.5px] border-line bg-bg py-1 pr-1 pl-3 focus-within:border-accent"
       >
         <label htmlFor="demo-q" className="sr-only">
           Describe a moment
@@ -292,7 +292,7 @@ export function MemoriaDemo() {
           placeholder="Describe a moment…"
           className="min-w-0 flex-1 bg-transparent py-2 font-display text-lg outline-none placeholder:text-muted"
         />
-        <button type="submit" className="rounded bg-soft px-3.5 py-2 font-medium hover:bg-line">
+        <button type="submit" className="rounded-full bg-soft px-3.5 py-2 font-medium hover:bg-line">
           Find
         </button>
       </form>

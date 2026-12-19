@@ -23,9 +23,9 @@ const nav = [
 /** The site has two versions of the same story: the written portfolio and the padel match. This switches between them. */
 function VersionSwitch({ onMatch, className = "" }: { onMatch: boolean; className?: string }) {
   const item = (active: boolean) =>
-    `rounded-[7px] px-2.5 py-1.5 transition-colors ${active ? "bg-soft text-text" : "text-muted hover:text-text"}`;
+    `rounded-full px-2.5 py-1.5 transition-colors ${active ? "bg-soft text-text" : "text-muted hover:text-text"}`;
   return (
-    <div role="group" aria-label="Portfolio version" className={`items-center rounded-[10px] border border-line p-0.5 text-sm ${className}`}>
+    <div role="group" aria-label="Portfolio version" className={`items-center rounded-full border border-line p-0.5 text-sm ${className}`}>
       <Link href="/" aria-current={onMatch ? undefined : "true"} className={item(!onMatch)}>
         Portfolio
       </Link>
@@ -76,7 +76,7 @@ export function SiteHeader() {
           {onMatch ? (
             <>
               <VersionSwitch onMatch className="flex" />
-              <a href={site.cv} className="rounded-md px-3 py-2 text-muted transition-colors hover:text-text">
+              <a href={site.cv} className="rounded-small px-3 py-2 text-muted transition-colors hover:text-text">
                 CV
               </a>
             </>
@@ -87,7 +87,7 @@ export function SiteHeader() {
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="rounded-md px-3 py-2 text-muted transition-colors hover:text-text"
+                  className="rounded-small px-3 py-2 text-muted transition-colors hover:text-text"
                 >
                   {item.label}
                 </Link>
@@ -96,7 +96,7 @@ export function SiteHeader() {
             <li>
               <a
                 href={site.cv}
-                className="rounded-md px-3 py-2 text-muted transition-colors hover:text-text"
+                className="rounded-small px-3 py-2 text-muted transition-colors hover:text-text"
               >
                 CV
               </a>
@@ -104,7 +104,7 @@ export function SiteHeader() {
           </ul>
           <VersionSwitch onMatch={false} className="ml-1 hidden sm:flex" />
           <NavDisclosure className="relative sm:hidden"
-            summaryClassName="flex size-11 cursor-pointer list-none items-center justify-center rounded-[10px] border border-line [&::-webkit-details-marker]:hidden"
+            summaryClassName="flex size-11 cursor-pointer list-none items-center justify-center rounded-full border border-line [&::-webkit-details-marker]:hidden"
             summary={<>
               <span className="sr-only">Menu</span>
               <svg
@@ -120,12 +120,12 @@ export function SiteHeader() {
                 <path d="M4 7h16M4 12h16M4 17h16" />
               </svg>
             </>}>
-            <ul className="absolute right-0 mt-2 w-44 rounded-xl border border-line bg-bg p-2 shadow-lg">
+            <ul className="absolute right-0 mt-2 w-44 rounded-card border border-line bg-bg p-2 shadow-lg">
               {nav.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="block rounded px-3 py-2.5 hover:bg-soft"
+                    className="block rounded-small px-3 py-2.5 hover:bg-soft"
                   >
                     {item.label}
                   </Link>
@@ -134,13 +134,13 @@ export function SiteHeader() {
               <li>
                 <a
                   href={site.cv}
-                  className="block rounded px-3 py-2.5 hover:bg-soft"
+                  className="block rounded-small px-3 py-2.5 hover:bg-soft"
                 >
                   CV
                 </a>
               </li>
               <li className="mt-1 border-t border-line pt-1">
-                <Link href="/padel" className="block rounded px-3 py-2.5 hover:bg-soft">
+                <Link href="/padel" className="block rounded-small px-3 py-2.5 hover:bg-soft">
                   Padel match
                 </Link>
               </li>

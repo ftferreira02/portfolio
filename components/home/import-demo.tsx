@@ -139,12 +139,12 @@ export function ImportDemo() {
   const finished = step === 3;
 
   return (
-    <div ref={box} className="min-w-0 rounded-[20px] border border-line bg-card p-3 tabular-nums">
+    <div ref={box} className="min-w-0 rounded-card border border-line bg-card p-3 tabular-nums">
       <ol className="mb-3 flex gap-1.5 text-sm" aria-label="Import steps">
         {steps.map((s, i) => (
           <li
             key={s}
-            className={`flex-1 rounded-lg px-1 py-1.5 text-center transition-colors ${
+            className={`flex-1 rounded-small px-1 py-1.5 text-center transition-colors ${
               i < step ? "bg-chip text-text" : i === step ? "bg-text text-bg" : "bg-soft text-muted"
             }`}
           >
@@ -199,7 +199,7 @@ export function ImportDemo() {
         <button
           type="button"
           onClick={() => (playing ? stop() : play(true))}
-          className="shrink-0 rounded-[10px] border border-line px-3 py-1 transition-colors hover:text-text"
+          className="shrink-0 rounded-full border border-line px-3 py-1 transition-colors hover:text-text"
         >
           {playing ? "Pause" : finished ? (started ? "Play again" : "Play") : "Restart"}
         </button>

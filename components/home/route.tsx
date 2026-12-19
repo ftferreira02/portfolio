@@ -97,7 +97,7 @@ export function Route({ stops }: { stops: Stop[] }) {
                 alt={`${s.org} logo`}
                 width={36}
                 height={36}
-                className="size-9 shrink-0 rounded-lg border border-line bg-white object-contain"
+                className="size-9 shrink-0 rounded-small border border-line bg-white object-contain"
               />
               <span>
                 <b className="font-medium">{s.title}</b>

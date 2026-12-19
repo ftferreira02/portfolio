@@ -34,7 +34,7 @@ export function PhoneBox({
   children?: ReactNode;
 }) {
   return (
-    <div className={`h-full rounded-lg border px-3 py-2.5 ${accent ? "border-accent bg-chip" : "border-line bg-bg"}`}>
+    <div className={`h-full rounded-small border px-3 py-2.5 ${accent ? "border-accent bg-chip" : "border-line bg-bg"}`}>
       <p className="font-medium text-text">{title}</p>
       {lines.map((line) => (
         <p key={line} className="text-[13px] text-muted">

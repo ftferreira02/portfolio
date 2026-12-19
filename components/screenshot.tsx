@@ -4,14 +4,14 @@ type Shot = { src: string; width: number; height: number; alt: string };
 
 function Shot({ shot, sizes }: { shot: Shot; sizes: string }) {
   return (
-    <a href={shot.src} target="_blank" rel="noopener" className="block rounded-xl">
+    <a href={shot.src} target="_blank" rel="noopener" className="block rounded-card">
       <Image
         src={shot.src}
         width={shot.width}
         height={shot.height}
         alt={shot.alt}
         sizes={sizes}
-        className="h-auto w-full rounded-xl border border-line"
+        className="h-auto w-full rounded-card border border-line"
       />
     </a>
   );
