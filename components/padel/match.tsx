@@ -54,6 +54,8 @@ export function PadelMatch() {
         </div>
         <div className="commentary" data-match="commentary" aria-hidden="true" />
         <div className="punch" data-match="punch" aria-hidden="true" />
+        {/* Where each offered shot would go; the option cards below are the accessible controls. */}
+        <div className="shot-targets" data-match="targets" aria-hidden="true"><svg><path data-match="target-path" /></svg></div>
         <div className="bug" aria-label="Match score">
           <div className="bug-h"><span>The Portfolio Open</span><span data-match="chName">Hello</span></div>
           <div className="row"><i className="on" /><b>Ferreira / You</b><span className="pt" data-match="ptsA">0</span></div>
@@ -67,10 +69,11 @@ export function PadelMatch() {
       </ViewTransition>
       <dialog className="shot-choice" data-match="choice" hidden aria-labelledby="padel-choice-title" aria-describedby="padel-choice-situation">
         <button type="button" className="choice-close" data-match="choice-close">Back to match</button>
+        <p className="choice-tag" aria-hidden="true">Pick a shot</p>
         <h2 id="padel-choice-title" data-match="choice-title" aria-live="polite" />
         <p id="padel-choice-situation" data-match="choice-situation" />
         <div className="choice-options" data-match="choice-options" />
-        <p className="choice-note">You’re Francisco’s partner in yellow. Pick your shot. The portfolio continues, win or lose.</p>
+        <p className="choice-note">You’re Francisco’s partner in yellow. The portfolio continues, win or lose.</p>
       </dialog>
       <NavDisclosure className="result-details" summaryClassName="result-summary" summary={<span data-match="result-summary" role="status">Last point · Why?</span>}>
         <p className="choice-feedback" data-match="choice-feedback" hidden />

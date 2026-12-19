@@ -1,6 +1,6 @@
   .padel-page .padel-match {
     /* Broadcast graphics */
-    --navy: #0b1230; --ink: #0b1020; --paper: #fff; --team: #ffd60a; --hot: #ff3b30;
+    --navy: #0b1230; --ink: #0b1020; --paper: #fff; --team: #ffd60a; --hot: #d92d20; /* white text on it meets 4.5:1 */
     /* Chrome: one navy ramp, two text roles and two hairlines */
     --deep: #0a0f24; --panel: #121a2e; --raised: #1b2440; --hover: #232e4f;
     --text-2: #c0c7da; --dim: #98a1bd; --line: rgba(255, 255, 255, 0.12); --line-strong: rgba(255, 255, 255, 0.2);
@@ -42,8 +42,6 @@
   .padel-page .l3.end { left: 3%; bottom: 3%; }
   .padel-page .l3.end .links { justify-content: flex-start; }
   @media (min-width: 601px) {
-    /* While a shot is being chosen the dialog sits at the bottom, so the caption moves up under the score to stay readable. */
-    .padel-page .padel-match[data-pending-choice]:not([data-pending-choice=""]) .l3 { left: 3%; right: auto; top: 26%; bottom: auto; }
     /* The "Why?" note opens on the side away from the caption. */
     .padel-page .padel-match[data-card-side="left"] .choice-feedback { left: auto; right: 0; }
   }
@@ -138,18 +136,6 @@ body:has(> header[data-version="match"]) > footer { display: none; }
 .padel-page .motion-setting p { margin: 0; font-family: var(--font-padel-body), system-ui, sans-serif; font-size: 14px; font-weight: 500; line-height: 1.45; letter-spacing: 0; text-transform: none; color: var(--text-2); }
 
 /* Shot choice */
-.padel-page .shot-choice { position: fixed; inset: auto 0 16px; margin: 0 auto; width: min(740px, calc(100vw - 24px)); max-height: calc(100dvh - 32px); overflow: auto; padding: 24px; color: #fff; background: var(--panel); border: 1px solid var(--line); border-top: 3px solid var(--team); border-radius: 6px; box-shadow: 0 16px 48px rgba(0, 0, 0, 0.5); }
-.padel-page .shot-choice::backdrop { background: #050a1833; }
-.padel-page .choice-close { float: right; margin: 0 0 12px 12px; min-height: 36px; padding: 4px 12px; border: 1px solid var(--line-strong); border-radius: 4px; background: transparent; color: var(--text-2); font-size: 14px; transition: color 0.15s ease, border-color 0.15s ease; }
-.padel-page .choice-close:hover { color: #fff; border-color: rgba(255, 255, 255, 0.36); }
-.padel-page .shot-choice h2 { margin: 4px 0 8px; font: 700 clamp(26px, 4vw, 34px)/1 var(--cond); text-transform: uppercase; }
-.padel-page .shot-choice > p { max-width: 70ch; color: var(--text-2); font-size: 14px; }
-.padel-page .choice-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin: 16px 0 12px; }
-.padel-page .choice-options button { padding: 16px; border: 1px solid var(--line-strong); border-radius: 4px; text-align: left; text-transform: none; background: var(--raised); transition: background-color 0.15s ease, border-color 0.15s ease; }
-.padel-page .choice-options button:hover, .padel-page .choice-options button[aria-pressed="true"] { border-color: var(--team); background: var(--hover); }
-.padel-page .choice-options strong { display: block; color: var(--team); font: 700 26px var(--cond); }
-.padel-page .choice-options span { display: block; margin-top: 8px; font-size: 14px; color: var(--text-2); line-height: 1.4; }
-.padel-page .shot-choice > .choice-note { font-size: 14px; color: var(--dim); }
 .padel-page .match-settings { position: relative; }
 .padel-page .settings-summary { display: flex; align-items: center; justify-content: center; cursor: pointer; list-style: none; }
 .padel-page .settings-summary::-webkit-details-marker, .padel-page .result-summary::-webkit-details-marker { display: none; }
@@ -174,15 +160,6 @@ body:has(> header[data-version="match"]) > footer { display: none; }
   .padel-page .l3-main { padding: 8px 12px; border-left-width: 4px; }
   .padel-page .l3-tag { font-size: 12px; padding: 2px 12px; }
   .padel-page .l3 .links { font-size: 12px; gap: 4px 16px; margin-top: 4px; }
-  /* Keep the paused contact visible above the decision tray. */
-  .padel-page .shot-choice { padding: 12px; bottom: 8px; }
-  .padel-page .shot-choice > p { font-size: 12px; }
-  .padel-page .shot-choice h2 { clear: both; font-size: 22px; margin: 4px 0; }
-  .padel-page .choice-options { grid-template-columns: 1fr; gap: 8px; margin: 8px 0 0; }
-  .padel-page .choice-options button { display: grid; grid-template-columns: 88px minmax(0, 1fr); gap: 12px; align-items: center; min-height: 52px; padding: 8px 12px; }
-  .padel-page .choice-options strong { font-size: 20px; }
-  .padel-page .choice-options span { font-size: 12px; margin-top: 0; }
-  .padel-page .shot-choice > .choice-note { display: none; }
 }
 @media (max-height: 600px) and (min-width: 601px) {
   .padel-page { padding: 0 12px 8px; }
@@ -198,12 +175,6 @@ body:has(> header[data-version="match"]) > footer { display: none; }
   .padel-page .l3 h2 { font-size: 22px; }
   .padel-page .l3 p, .padel-page .l3 .links { font-size: 12px; line-height: 1.3; margin-top: 4px; }
   .padel-page .l3-tag { font-size: 12px; padding: 2px 12px; }
-  .padel-page .shot-choice { padding: 12px 16px; }
-  .padel-page .choice-options { margin: 12px 0 0; }
-  .padel-page .shot-choice > .choice-note { display: none; }
-  .padel-page .shot-choice h2 { font-size: 26px; margin-top: 0; }
-  .padel-page .choice-options button { padding: 12px; }
-  .padel-page .choice-options span { font-size: 12px; }
 }
 
 /* A dedicated baseline keeps commentary below either lower third. */
@@ -214,3 +185,101 @@ body:has(> header[data-version="match"]) > footer { display: none; }
 
 .padel-page .commentary::before { content: "COMMENTARY"; background: var(--team); color: var(--ink); font-weight: 800; font-size: 14px; padding: 2px 8px; margin-right: 12px; }
 @media (min-width: 601px) and (min-height: 601px) { .padel-page .l3:not(.end) { bottom: max(6%, 44px); } }
+
+
+/* ---------- Shot choice ----------
+   Wide screens: a fanned hand of shot cards in the court's bottom-right corner, with a numbered ring on the
+   court where each shot would go (hovering a card lights its ring and draws the flight).
+   Narrower screens: the same cards in a sheet over the playback controls; the court stays clear. */
+.padel-page .padel-match { position: relative; }
+.padel-page .shot-targets { position: absolute; inset: 0; pointer-events: none; }
+.padel-page .shot-targets svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.padel-page .shot-targets path { fill: none; stroke: var(--team); stroke-width: 3; stroke-dasharray: 6 8; stroke-linecap: round; }
+.padel-page .target { position: absolute; left: -30px; top: -13px; width: 60px; height: 26px; border-radius: 50%; border: 3px solid rgba(255, 214, 10, 0.6); background: rgba(255, 214, 10, 0.1); pointer-events: auto; cursor: pointer; transition: box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease; }
+.padel-page .target i { position: absolute; left: 50%; top: -24px; transform: translateX(-50%); padding: 0 6px; border-radius: 3px; background: var(--navy); color: var(--team); font: 800 14px/18px var(--cond); font-style: normal; }
+.padel-page .target.on { border-color: var(--team); background: rgba(255, 214, 10, 0.24); box-shadow: 0 0 0 6px rgba(255, 214, 10, 0.25), 0 0 18px rgba(255, 214, 10, 0.7); }
+.padel-page .target.on i { background: var(--team); color: var(--ink); }
+.padel-page .shot-targets[hidden] { display: none; }
+
+.padel-page .shot-choice { margin: 0; padding: 0; border: 0; color: #fff; background: none; }
+.padel-page .shot-choice > .choice-note { display: none; }
+.padel-page .choice-tag { display: inline-block; margin: 0; padding: 3px 12px; background: var(--team); color: var(--ink); font: 800 15px var(--cond); letter-spacing: 0.08em; text-transform: uppercase; }
+.padel-page .choice-close { min-height: 32px; padding: 2px 10px; border: 1px solid var(--line-strong); border-radius: 4px; background: var(--panel); color: var(--text-2); font: 600 13px var(--font-padel-body), system-ui, sans-serif; text-transform: none; letter-spacing: 0; transition: color 0.15s ease, border-color 0.15s ease; }
+.padel-page .choice-close:hover { color: #fff; border-color: rgba(255, 255, 255, 0.4); }
+.padel-page .shot-choice h2 { margin: 0; font: 800 20px/1.1 var(--cond); text-transform: uppercase; letter-spacing: 0.02em; }
+.padel-page .shot-choice > p:not(.choice-tag) { margin: 0; color: var(--text-2); font-size: 13px; line-height: 1.4; }
+.padel-page .choice-options button { position: relative; display: flex; flex-direction: column; padding: 8px; border: 3px solid #fff; border-radius: 10px; background: #fff; color: var(--ink); text-align: left; text-transform: none; letter-spacing: 0; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5); transition: transform 0.18s ease, border-color 0.15s ease, box-shadow 0.15s ease; }
+.padel-page .shot-icon { display: block; width: 100%; height: 56px; border-radius: 6px; background: linear-gradient(160deg, #2f6fe0, #1d4fb8); }
+.padel-page .shot-icon path { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.padel-page .choice-options strong { margin-top: 8px; font: 800 20px/1 var(--cond); text-transform: uppercase; }
+.padel-page .choice-options span { margin-top: 4px; color: #4a5370; font-size: 12px; line-height: 1.35; }
+.padel-page .choice-options i { margin-top: auto; color: #5f6884; font: 800 12px var(--cond); font-style: normal; }
+.padel-page .choice-options button[aria-pressed="true"] { border-color: var(--team); }
+.padel-page .choice-options button:focus-visible { outline-offset: 3px; }
+
+@media (min-width: 1000px) {
+  /* The hand takes the right corner, so the caption keeps to the left while a shot is chosen. */
+  .padel-page .padel-match[data-pending-choice]:not([data-pending-choice=""]) .l3 { left: 3%; right: auto; }
+  .padel-page .shot-choice { position: absolute; inset: auto calc(var(--court-right, 0px) + 20px) calc(var(--court-bottom, 0px) + 16px) auto; width: 440px; max-height: none; overflow: visible; padding-bottom: 28px; /* room for the fanned cards' tilt */ }
+  /* Header row: "Back to match" beside the tag, then the title strap, then the hand. */
+  .padel-page .shot-choice[open] { display: grid; grid-template-columns: 1fr auto; align-items: center; justify-items: end; text-align: right; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35)); }
+  .padel-page .choice-close { grid-column: 1; margin-right: 8px; }
+  .padel-page .choice-tag { grid-column: 2; }
+  .padel-page .shot-choice h2, .padel-page .choice-options { grid-column: 1 / -1; }
+  .padel-page .shot-choice h2 { margin-top: 4px; padding: 4px 10px; background: var(--navy); }
+  /* The situation stays the dialog's description for screen readers; the title says enough on screen. */
+  .padel-page .shot-choice > p:not(.choice-tag) { display: none; }
+  .padel-page .choice-options { display: flex; justify-content: center; width: 100%; height: 196px; margin-top: 18px; }
+  .padel-page .choice-options button { width: 136px; height: 182px; margin: 0 2px; transform-origin: 50% 120%; }
+  .padel-page .choice-options button:nth-child(1) { transform: rotate(-9deg) translateY(10px); }
+  .padel-page .choice-options button:nth-child(3) { transform: rotate(9deg) translateY(10px); }
+  .padel-page .choice-options button:nth-child(2) { transform: translateY(-6px); }
+  .padel-page .choice-options button:hover, .padel-page .choice-options button:focus-visible { z-index: 1; transform: translateY(-22px); border-color: var(--team); box-shadow: 0 0 0 3px var(--team), 0 18px 32px rgba(0, 0, 0, 0.55); }
+}
+@media (min-width: 1000px) and (max-height: 720px) {
+  .padel-page .choice-options { height: 160px; margin-top: 12px; }
+  .padel-page .choice-options button { width: 124px; height: 150px; }
+  .padel-page .shot-icon { height: 40px; }
+  .padel-page .choice-options span { font-size: 11px; }
+}
+@media (max-width: 999px) {
+  .padel-page .shot-targets { display: none; }
+  /* The sheet covers the playback controls; take them out of the tab order so focus can't land behind it. */
+  .padel-page .padel-match:has(.shot-choice[open]) :is(.bottom, .hint, .result-details) { visibility: hidden; }
+  .padel-page .shot-choice { position: fixed; inset: auto 0 0; z-index: 30; width: 100%; max-width: none; max-height: none; padding: 10px 12px calc(12px + env(safe-area-inset-bottom)); border-top: 3px solid var(--team); border-radius: 14px 14px 0 0; background: var(--panel); box-shadow: 0 -12px 32px rgba(0, 0, 0, 0.5); }
+  .padel-page .choice-tag, .padel-page .shot-choice > .choice-note { display: none; }
+  .padel-page .choice-close { float: right; margin: 0 0 4px 8px; }
+  /* Kept no taller than the controls it covers, so the caption above stays readable. */
+  .padel-page .shot-choice { padding-top: 8px; padding-bottom: calc(10px + env(safe-area-inset-bottom)); }
+  .padel-page .choice-close { min-height: 32px; margin: 0 0 0 8px; }
+  .padel-page .shot-choice h2 { font-size: 18px; line-height: 32px; }
+  .padel-page .shot-choice > p:not(.choice-tag) { display: none; }
+  .padel-page .choice-options { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; max-width: 640px; margin: 8px auto 0; }
+  .padel-page .choice-options button { min-height: 68px; padding: 6px 8px; border-width: 2px; border-radius: 8px; box-shadow: none; }
+  .padel-page .shot-icon { position: absolute; right: 6px; top: 7px; width: 34px; height: 16px; background: none; }
+  .padel-page .shot-icon path { stroke: #1d4fb8; stroke-width: 7; }
+  .padel-page .choice-options strong { margin-top: 0; padding-right: 34px; font-size: 18px; }
+  .padel-page .choice-options span { font-size: 11px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .padel-page .choice-options i { display: none; }
+  .padel-page .choice-options button:hover, .padel-page .choice-options button[aria-pressed="true"] { background: var(--team); border-color: var(--team); }
+}
+/* Phones: just the shot names; the "Why?" note explains the result afterwards. */
+@media (max-width: 600px) {
+  /* Hidden on screen only, so each card's accessible name still carries its hint. */
+  .padel-page .choice-options span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .padel-page .choice-options button { min-height: 52px; justify-content: center; }
+  .padel-page .choice-options strong { padding-right: 28px; font-size: 17px; line-height: 1.05; }
+  .padel-page .shot-icon { top: 50%; width: 28px; height: 14px; transform: translateY(-50%); }
+}
+@media (max-width: 999px) and (max-height: 500px) {
+  .padel-page .choice-options span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .padel-page .choice-options { margin-top: 4px; }
+  .padel-page .choice-options button { min-height: 36px; justify-content: center; }
+  .padel-page .choice-options strong { font-size: 16px; }
+}
+
+/* Reduced motion: the hand doesn't lift or swing, and rings light without a fade. */
+@media (prefers-reduced-motion: reduce) {
+  .padel-page .choice-options button, .padel-page .target { transition: none; }
+}
+.padel-page .padel-match[data-motion="reduced"] :is(.choice-options button, .target) { transition: none; }
