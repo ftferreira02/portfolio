@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDown } from "@/components/action-icons";
+import { ArrowDown, PlayDot } from "@/components/action-icons";
 import { CopyEmail } from "@/components/copy-email";
 import { CheckinDemo } from "@/components/home/checkin-demo";
 import { HeroShell } from "@/components/home/hero-shell";
@@ -97,9 +97,10 @@ export default function Home() {
                 {" · "}<b className="font-medium">{people.value}</b> participants using their own libraries.
               </p>
               <TechList items={memoria.stack} className="block text-meta text-muted" />
-              <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 font-medium">
-                <Link href={`/projects/${memoria.slug}`} className="underline underline-offset-4 hover:text-accent">
-                  {memoria.linkLabel}
+              <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 font-medium">
+                <Link href={`/projects/${memoria.slug}`} className="group inline-flex items-center gap-2 hover:text-accent">
+                  <PlayDot />
+                  <span className="underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-current">{memoria.linkLabel}</span>
                 </Link>
                 {memoria.links?.map((l) => (
                   <a key={l.href} href={l.href} rel="noopener noreferrer" className="underline underline-offset-4 hover:text-accent">

@@ -15,3 +15,14 @@ export function ArrowRight({ className = "size-4" }: { className?: string }) {
     </svg>
   );
 }
+
+/** A round play mark for "see it working" links. */
+export function PlayDot({ className = "size-6" }: { className?: string }) {
+  return (
+    <span className={`inline-flex shrink-0 items-center justify-center rounded-full bg-accent text-on-accent ${className}`} aria-hidden="true">
+      <svg viewBox="0 0 16 16" className="size-2.5 translate-x-px" fill="currentColor">
+        <path d="M4 2.5v11l9-5.5z" />
+      </svg>
+    </span>
+  );
+}
