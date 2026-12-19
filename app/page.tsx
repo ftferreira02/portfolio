@@ -212,8 +212,11 @@ export default function Home() {
           <Route stops={stops} />
         </section>
 
-        {/* Contact */}
-        <section id="contact" aria-labelledby="contact-title" className="pt-section pb-16">
+      </div>
+
+      {/* Contact: the one diagonal on the page */}
+      <section id="contact" aria-labelledby="contact-title" className="contact-band mt-section">
+        <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
           <h2 id="contact-title" className="font-display text-[clamp(2rem,5vw,3.4rem)] leading-[1.05] font-medium tracking-[-0.02em]">
             Let&apos;s talk
           </h2>
@@ -228,8 +231,8 @@ export default function Home() {
               Download CV <ArrowDown />
             </a>
           </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </>
   );
 }

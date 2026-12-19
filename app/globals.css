@@ -175,6 +175,19 @@ p {
   background: var(--soft);
 }
 
+/* The closing call: the identity's one diagonal, the two blues, in both themes.
+   Re-points the colour tokens so everything inside (links, buttons, Copy) turns white on blue. */
+.contact-band {
+  --text: #ffffff;
+  --text-muted: #ffffff;
+  --accent: #ffffff;
+  --accent-strong: #ffffff;
+  --line: rgb(255 255 255 / 0.55);
+  --soft: rgb(255 255 255 / 0.14);
+  background: linear-gradient(105deg, #3d6db5 0 63%, #2f5797 63% 100%);
+  color: var(--text);
+}
+
 .link-underline {
   text-decoration: underline;
   text-decoration-color: var(--accent);
