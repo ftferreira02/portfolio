@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowDown, PlayDot } from "@/components/action-icons";
+import { ArrowDown, ArrowRight, PlayDot } from "@/components/action-icons";
 import { CopyEmail } from "@/components/copy-email";
 import { CheckinDemo } from "@/components/home/checkin-demo";
 import { HeroShell } from "@/components/home/hero-shell";
@@ -31,6 +31,13 @@ const edufiable = getProject("edufiable");
 const quests = getProject("quests");
 
 const [found, sus, people] = memoria.stats;
+
+/** The index at the top of Projects: one line per project, linking to its section below. */
+const index = [
+  { project: memoria, outcome: "Photo search from a description, for my master's thesis." },
+  { project: edufiable, outcome: "Record validation and batch imports for university diplomas." },
+  { project: quests, outcome: "QR check-in, calendar and leaderboard for a students' association." },
+];
 
 /** Jobs and degrees together, newest first, each placed on the map. */
 const stops: Stop[] = [
@@ -84,7 +91,29 @@ export default function Home() {
             Projects
           </h2>
 
-          <div className="grid grid-cols-1 items-start gap-6 pt-8 pb-12 lg:grid-cols-2 lg:gap-12">
+          <ul className="mt-6 border-t border-line" aria-label="Project index">
+            {index.map(({ project, outcome }) => (
+              <li key={project.slug} className="border-b border-line">
+                <a
+                  href={`#${project.slug}`}
+                  className="group grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-6 gap-y-1 py-4 md:grid-cols-[11rem_minmax(0,1fr)_auto_auto]"
+                >
+                  <span className="font-display text-xl font-medium group-hover:text-accent">{project.title}</span>
+                  <span className="col-start-1 text-muted md:col-start-auto">{outcome}</span>
+                  <span className="col-start-1 hidden flex-wrap gap-1.5 sm:flex md:col-start-auto">
+                    {project.stack.slice(0, 3).map((t) => (
+                      <span key={t} className="rounded-full bg-chip px-2.5 py-0.5 text-sm text-accent">
+                        {t}
+                      </span>
+                    ))}
+                  </span>
+                  <ArrowRight className="col-start-2 row-span-3 row-start-1 size-5 text-muted transition-transform group-hover:translate-x-1 group-hover:text-accent md:col-start-auto md:row-span-1 md:row-start-auto" />
+                </a>
+              </li>
+            ))}
+          </ul>
+
+          <div id={memoria.slug} className="grid scroll-mt-24 grid-cols-1 items-start gap-6 pt-12 pb-12 lg:grid-cols-2 lg:gap-12">
             <div>
               <h3 className={h3}>{memoria.title}</h3>
               <p className="mt-1 mb-4 text-meta text-muted tabular-nums">
@@ -112,7 +141,7 @@ export default function Home() {
             <MemoriaDemo />
           </div>
 
-          <div className="grid grid-cols-1 items-start gap-6 py-12 lg:grid-cols-2 lg:gap-12">
+          <div id={edufiable.slug} className="grid scroll-mt-24 grid-cols-1 items-start gap-6 py-12 lg:grid-cols-2 lg:gap-12">
             <div>
               <h3 className={h3}>{edufiable.title}</h3>
               <p className="mt-1 mb-4 text-meta text-muted tabular-nums">
@@ -129,7 +158,7 @@ export default function Home() {
             <ImportDemo />
           </div>
 
-          <div className="grid grid-cols-1 items-start gap-6 py-12 lg:grid-cols-2 lg:gap-12">
+          <div id={quests.slug} className="grid scroll-mt-24 grid-cols-1 items-start gap-6 py-12 lg:grid-cols-2 lg:gap-12">
             <div>
               <h3 className={h3}>{quests.title}</h3>
               <p className="mt-1 mb-4 text-meta text-muted tabular-nums">
