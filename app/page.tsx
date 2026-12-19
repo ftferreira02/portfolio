@@ -59,11 +59,11 @@ export default function Home() {
 
       {/* Hero: who I am, over a field that reacts to the pointer */}
       <HeroShell>
-        <h1 className="font-display text-[clamp(2.2rem,4.2vw,3.3rem)] leading-[1.04] font-medium tracking-[-0.02em]">
+        <h1 className="font-display text-[clamp(2.6rem,5.2vw,4rem)] leading-[1.02] font-medium tracking-[-0.02em]">
           {site.headline}
-          <span className="block text-muted [text-wrap:wrap]">{site.tagline}</span>
         </h1>
-        <p className="mt-5 max-w-[42ch] text-lg text-muted">{site.intro}</p>
+        <p className="mt-5 max-w-[34ch] text-xl leading-snug text-pretty">{site.tagline}</p>
+        <p className="mt-3 max-w-[42ch] text-lg text-muted">{site.intro}</p>
         <div className="mt-9 flex flex-wrap items-center gap-3 font-medium">
           <a href="#contact" className="btn-primary">
             Get in touch
