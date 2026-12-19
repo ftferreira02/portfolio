@@ -19,7 +19,7 @@ test("the padel route plays a shot, pauses for reading, and supports keyboard ba
   await match.getByRole("button", { name: "Serve", exact: true }).click();
   await expect(match).toHaveAttribute("data-beat", "1", { timeout: 10000 });
   await expect(match.locator('[data-match="card"]')).toHaveCSS("opacity", "1", { timeout: 10000 });
-  await expect(match.locator('[data-match="card"] h2')).toHaveText(/Frontend engineer building web interfaces/);
+  await expect(match.locator('[data-match="card"] h2')).toHaveText(/Frontend developer building web interfaces/);
   await match.focus();
   await page.keyboard.press("ArrowLeft");
   await expect(match).toHaveAttribute("data-beat", "0", { timeout: 10000 });
