@@ -90,6 +90,9 @@
   /* Three corner radii: small (chips, inputs, inner panels), card (demos, panels), full (buttons, tags). */
   --radius-small: 6px;
   --radius-card: 12px;
+  /* Two spacing steps: wide gaps between sections, a tight gap inside a group. */
+  --spacing-section: clamp(5.5rem, 10vw, 8rem);
+  --spacing-group: 0.75rem;
 }
 
 /* ---------- Base ---------- */

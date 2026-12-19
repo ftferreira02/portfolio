@@ -113,20 +113,20 @@ export default function Home() {
             ))}
           </ul>
 
-          <div id={memoria.slug} className="grid scroll-mt-24 grid-cols-1 items-start gap-6 pt-12 pb-12 lg:grid-cols-2 lg:gap-12">
+          <div id={memoria.slug} className="grid scroll-mt-24 grid-cols-1 items-start gap-6 pt-12 pb-10 lg:grid-cols-2 lg:gap-12">
             <div>
               <h3 className={h3}>{memoria.title}</h3>
-              <p className="mt-1 mb-4 text-meta text-muted tabular-nums">
+              <p className="mt-1 mb-group text-meta text-muted tabular-nums">
                 {memoria.context.replace(" · ", ", ")}, {memoria.period}
               </p>
               <p className="max-w-[58ch]">A personal photo app that finds moments from a description. I rebuilt the frontend and extended the backend for uploads, photo organisation, and search with editable filters.</p>
-              <p className="my-5 max-w-[58ch] font-display text-xl leading-snug tabular-nums">
+              <p className="my-4 max-w-[58ch] font-display text-xl leading-snug tabular-nums">
                 <b className="font-medium">{found.value}</b> study tasks completed within 3 minutes
                 {" · "}<b className="font-medium">{sus.value}</b> mean SUS score
                 {" · "}<b className="font-medium">{people.value}</b> participants using their own libraries.
               </p>
               <TechList items={memoria.stack} className="block text-meta text-muted" />
-              <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 font-medium">
+              <div className="mt-group flex flex-wrap items-center gap-x-6 gap-y-2 font-medium">
                 <Link href={`/projects/${memoria.slug}`} className="group inline-flex items-center gap-2 hover:text-accent">
                   <PlayDot />
                   <span className="underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-current">{memoria.linkLabel}</span>
@@ -141,15 +141,15 @@ export default function Home() {
             <MemoriaDemo />
           </div>
 
-          <div id={edufiable.slug} className="grid scroll-mt-24 grid-cols-1 items-start gap-6 py-12 lg:grid-cols-2 lg:gap-12">
+          <div id={edufiable.slug} className="grid scroll-mt-24 grid-cols-1 items-start gap-6 py-10 lg:grid-cols-2 lg:gap-12">
             <div>
               <h3 className={h3}>{edufiable.title}</h3>
-              <p className="mt-1 mb-4 text-meta text-muted tabular-nums">
+              <p className="mt-1 mb-group text-meta text-muted tabular-nums">
                 {edufiable.context.replace(" · ", ", ")}, {edufiable.period}
               </p>
               <p className="max-w-[58ch]">I built academic-record validation and batch imports for a university diploma platform, plus the flow students use to claim a verifiable diploma into their wallet.</p>
-              <TechList items={edufiable.stack} className="mt-4 block text-meta text-muted" />
-              <div className="mt-4 font-medium">
+              <TechList items={edufiable.stack} className="mt-group block text-meta text-muted" />
+              <div className="mt-group font-medium">
                 <Link href={`/projects/${edufiable.slug}`} className="underline underline-offset-4 hover:text-accent">
                   {edufiable.linkLabel}
                 </Link>
@@ -158,15 +158,15 @@ export default function Home() {
             <ImportDemo />
           </div>
 
-          <div id={quests.slug} className="grid scroll-mt-24 grid-cols-1 items-start gap-6 py-12 lg:grid-cols-2 lg:gap-12">
+          <div id={quests.slug} className="grid scroll-mt-24 grid-cols-1 items-start gap-6 py-10 lg:grid-cols-2 lg:gap-12">
             <div>
               <h3 className={h3}>{quests.title}</h3>
-              <p className="mt-1 mb-4 text-meta text-muted tabular-nums">
+              <p className="mt-1 mb-group text-meta text-muted tabular-nums">
                 {quests.context.replace(" · ", ", ")}, {quests.period}
               </p>
               <p className="max-w-[58ch]">A platform that rewards students for taking part in their association&apos;s activities. On the team&apos;s web app I built the activity calendar and pages, the QR check-in organisers use at the door, the first leaderboard and the points history.</p>
-              <TechList items={quests.stack} className="mt-4 block text-meta text-muted" />
-              <div className="mt-4 flex flex-wrap gap-x-6 gap-y-2 font-medium">
+              <TechList items={quests.stack} className="mt-group block text-meta text-muted" />
+              <div className="mt-group flex flex-wrap gap-x-6 gap-y-2 font-medium">
                 <Link href={`/projects/${quests.slug}`} className="underline underline-offset-4 hover:text-accent">
                   {quests.linkLabel}
                 </Link>
@@ -202,7 +202,7 @@ export default function Home() {
         </section>
 
         {/* Experience and education */}
-        <section id="experience" aria-labelledby="exp-title" className="pt-[88px]">
+        <section id="experience" aria-labelledby="exp-title" className="pt-section">
           <h2 id="exp-title" className={h2}>
             How I got here
           </h2>
@@ -213,7 +213,7 @@ export default function Home() {
         </section>
 
         {/* Contact */}
-        <section id="contact" aria-labelledby="contact-title" className="pt-24 pb-16">
+        <section id="contact" aria-labelledby="contact-title" className="pt-section pb-16">
           <h2 id="contact-title" className="font-display text-[clamp(2rem,5vw,3.4rem)] leading-[1.05] font-medium tracking-[-0.02em]">
             Let&apos;s talk
           </h2>
