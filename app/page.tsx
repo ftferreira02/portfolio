@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ArrowDown } from "@/components/action-icons";
 import { CopyEmail } from "@/components/copy-email";
 import { CheckinDemo } from "@/components/home/checkin-demo";
 import { HeroShell } from "@/components/home/hero-shell";
@@ -63,12 +64,12 @@ export default function Home() {
           <span className="block text-muted [text-wrap:wrap]">{site.tagline}</span>
         </h1>
         <p className="mt-5 max-w-[42ch] text-lg text-muted">{site.intro}</p>
-        <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-3 font-medium">
+        <div className="mt-9 flex flex-wrap items-center gap-3 font-medium">
           <a href="#contact" className="btn-primary">
             Get in touch
           </a>
-          <a href={site.cv} className="underline underline-offset-4 hover:text-accent">
-            Download CV
+          <a href={site.cv} className="btn-secondary">
+            Download CV <ArrowDown />
           </a>
         </div>
         <p className="mt-7 flex items-baseline gap-2.5 text-meta text-muted before:size-2 before:shrink-0 before:translate-y-[-1px] before:rounded-full before:bg-accent before:content-['']">
@@ -192,9 +193,9 @@ export default function Home() {
             </a>
             <CopyEmail email={site.email} />
           </div>
-          <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 font-medium">
-            <a href={site.cv} className="underline underline-offset-4 hover:text-accent">
-              Download CV
+          <div className="mt-8 flex flex-wrap gap-3">
+            <a href={site.cv} className="btn-secondary">
+              Download CV <ArrowDown />
             </a>
           </div>
         </section>
