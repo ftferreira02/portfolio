@@ -1,69 +1,69 @@
 @import "tailwindcss";
 
-/* ---------- Colour tokens: Ink and cobalt ---------- */
+/* ---------- Colour tokens: the identity sheet (CV blues; ~/Desktop/Projects/identity) ---------- */
 :root {
   color-scheme: light;
-  --bg: #f8f9fb;
-  --surface: #22252e;
-  --surface-2: #323642;
+  --bg: #f7f9fc;
+  --surface: #1c2331;
+  --surface-2: #2a3345;
   --text: #22252e;
   --text-muted: #5c6376;
   --line: #e0e4ec;
-  --soft: #eef1f7;
-  --accent: #1849ed;
-  --accent-strong: #0f35c2;
-  --highlight: #f9c65d;
+  --soft: #edf2f9;
+  --accent: #2f5797;
+  --accent-strong: #244780;
+  --highlight: #dce6f5;
   --on-surface: #eef1f7;
   --on-surface-muted: #c3c9d6;
-  --surface-line: #4a5060;
+  --surface-line: #3a4458;
   --print: #eef1f7;
   --card: #ffffff;
-  --chip: #e6ecff;
+  --chip: #dce6f5;
   --on-accent: #ffffff;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #16181f;
-    --surface: #1f222b;
-    --surface-2: #2b2f3a;
+    --bg: #151a24;
+    --surface: #1c2331;
+    --surface-2: #262f42;
     --text: #eef1f7;
     --text-muted: #a3aab9;
-    --line: #2f3340;
-    --soft: #232733;
-    --accent: #7d97ff;
-    --accent-strong: #a5b6ff;
-    --highlight: #f9c65d;
+    --line: #2c3546;
+    --soft: #1f2738;
+    --accent: #8daae0;
+    --accent-strong: #b3c8ee;
+    --highlight: #33456b;
     --on-surface: #eef1f7;
     --on-surface-muted: #a3aab9;
-    --surface-line: #3d4250;
+    --surface-line: #36405a;
     --print: #e3e7f0;
-    --card: #1d2029;
-    --chip: #252c45;
-    --on-accent: #10131a;
+    --card: #1a2130;
+    --chip: #24314d;
+    --on-accent: #151a24;
   }
 }
 
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #16181f;
-  --surface: #1f222b;
-  --surface-2: #2b2f3a;
+  --bg: #151a24;
+  --surface: #1c2331;
+  --surface-2: #262f42;
   --text: #eef1f7;
   --text-muted: #a3aab9;
-  --line: #2f3340;
-  --soft: #232733;
-  --accent: #7d97ff;
-  --accent-strong: #a5b6ff;
-  --highlight: #f9c65d;
+  --line: #2c3546;
+  --soft: #1f2738;
+  --accent: #8daae0;
+  --accent-strong: #b3c8ee;
+  --highlight: #33456b;
   --on-surface: #eef1f7;
   --on-surface-muted: #a3aab9;
-  --surface-line: #3d4250;
+  --surface-line: #36405a;
   --print: #e3e7f0;
-  --card: #1d2029;
-  --chip: #252c45;
-  --on-accent: #10131a;
+  --card: #1a2130;
+  --chip: #24314d;
+  --on-accent: #151a24;
 }
 
 @theme inline {
@@ -111,7 +111,7 @@ body {
 
 ::selection {
   background: var(--highlight);
-  color: #22252e;
+  color: var(--text);
 }
 
 .font-display {
@@ -328,7 +328,7 @@ p {
 .demo-chip.is-removing,
 .demo-chip.is-removing b,
 .demo-chip.is-removing button {
-  color: #22252e;
+  color: var(--text);
 }
 .demo-chip.is-removing {
   background: var(--highlight);

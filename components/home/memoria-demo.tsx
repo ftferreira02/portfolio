@@ -15,8 +15,8 @@ import {
 
 const scenes: Record<Kind, { from: string; to: string; art: React.ReactNode }> = {
   padel: {
-    from: "#1849ed",
-    to: "#3f6bff",
+    from: "#2f5797",
+    to: "#3d6db5",
     art: (
       <>
         <rect x="14" y="20" width="72" height="60" fill="none" stroke="#fff" strokeWidth="3" />

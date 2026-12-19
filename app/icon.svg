@@ -1,10 +1,10 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <style>
     .land { fill: #22252e; stroke: #22252e; }
-    .wave { stroke: #1849ed; }
+    .wave { stroke: #2f5797; }
     @media (prefers-color-scheme: dark) {
       .land { fill: #eef1f7; stroke: #eef1f7; }
-      .wave { stroke: #7d97ff; }
+      .wave { stroke: #8daae0; }
     }
   </style>
   <path class="land" d="M4 19 11 8.5l3.6 4.8L19 6l9 13z" stroke-width="2" stroke-linejoin="round"/>

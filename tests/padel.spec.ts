@@ -66,7 +66,7 @@ test("client navigation unmounts the court and a return visit starts a fresh mat
   await expect(page).toHaveURL("/");
   // Leaving the match must leave its dark mode behind too.
   await expect(page.getByRole("contentinfo")).toBeVisible();
-  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(248, 249, 251)");
+  await expect(page.locator("body")).toHaveCSS("background-color", "rgb(247, 249, 252)");
   await page.getByRole("link", { name: /^Serve/ }).click();
   await expect(page).toHaveURL("/padel?serve=1");
   await expect(match).toHaveAttribute("data-ready", "true", { timeout: 20000 });
