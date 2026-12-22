@@ -23,14 +23,14 @@ const nav = [
 /** The site has two versions of the same story: the written portfolio and the padel match. This switches between them. */
 function VersionSwitch({ onMatch, className = "" }: { onMatch: boolean; className?: string }) {
   const item = (active: boolean) =>
-    `rounded-full px-2.5 py-1.5 transition-colors ${active ? "bg-soft text-text" : "text-muted hover:text-text"}`;
+    `rounded-full px-2.5 py-1.5 whitespace-nowrap transition-colors ${active ? "bg-soft text-text" : "text-muted hover:text-text"}`;
   return (
     <div role="group" aria-label="Portfolio version" className={`items-center rounded-full border border-line p-0.5 text-sm ${className}`}>
       <Link href="/" aria-current={onMatch ? undefined : "true"} className={item(!onMatch)}>
         Portfolio
       </Link>
       <Link href="/padel" aria-current={onMatch ? "true" : undefined} className={item(onMatch)}>
-        Match
+        Padel match
       </Link>
     </div>
   );
@@ -82,7 +82,7 @@ export function SiteHeader() {
             </>
           ) : (
             <>
-          <ul className="hidden items-center gap-1 sm:flex">
+          <ul className="hidden items-center gap-1 min-[900px]:flex">
             {nav.map((item) => (
               <li key={item.href}>
                 <Link
@@ -102,8 +102,8 @@ export function SiteHeader() {
               </a>
             </li>
           </ul>
-          <VersionSwitch onMatch={false} className="ml-1 hidden sm:flex" />
-          <NavDisclosure className="relative sm:hidden"
+          <VersionSwitch onMatch={false} className="ml-1 hidden min-[900px]:flex" />
+          <NavDisclosure className="relative min-[900px]:hidden"
             summaryClassName="flex size-11 cursor-pointer list-none items-center justify-center rounded-full border border-line [&::-webkit-details-marker]:hidden"
             summary={<>
               <span className="sr-only">Menu</span>
