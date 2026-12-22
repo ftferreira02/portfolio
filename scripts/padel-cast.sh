@@ -10,8 +10,9 @@ OUT=public/padel/cast
 BUILDS=(lean regular broad)
 PROPS=(head hair_crop hair_quiff hair_curly hair_buzz headwear_headband headwear_visor shoe racket_round)
 mkdir -p "$OUT"
+# Attributes are kept: no material uses the head's UVs, but the face shader draws with them.
 squeeze() { npx -y @gltf-transform/cli@4.1.1 optimize "$1" "$2" --compress meshopt --texture-compress false \
-  --simplify false --join false --instance false --palette false --flatten false > /dev/null; }
+  --simplify false --join false --instance false --palette false --flatten false --prune-attributes false > /dev/null; }
 for b in "${BUILDS[@]}"; do squeeze "$GAME/art/cast_body_$b.glb" "$OUT/body_$b.glb"; done
 for p in "${PROPS[@]}"; do squeeze "$GAME/art/props/$p.glb" "$OUT/$p.glb"; done
 node -e '
