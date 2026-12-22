@@ -75,7 +75,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
 
       {/* Hero: who I am, over a field that reacts to the pointer */}
-      <HeroShell projects={index.map(({ project }) => project.title)}>
+      <HeroShell>
         <h1 className="font-display leading-[1.02] font-medium tracking-[-0.02em]">
           <span className="mb-4 block text-xl leading-snug tracking-normal text-muted">{site.headline}</span>{" "}
           {site.opening}
@@ -83,17 +83,17 @@ export default function Home() {
         <p className="mt-6 max-w-[40ch] text-xl leading-snug text-pretty text-muted">
           {site.openingNote} {site.intro}
         </p>
-        <div className="mt-8 flex flex-wrap items-center gap-3">
+        <div className="mt-9 flex flex-wrap items-center gap-3 font-medium">
           <a href="#contact" className="btn-primary">
             Get in touch
           </a>
           <a href={site.cv} className="btn-secondary">
             Download CV <ArrowDown />
           </a>
-          <p className="flex items-baseline gap-2.5 text-meta text-muted before:size-2 before:shrink-0 before:translate-y-[-1px] before:rounded-full before:bg-accent before:content-[''] max-sm:mt-2 max-sm:w-full sm:ml-3">
-            {site.availability}
-          </p>
         </div>
+        <p className="mt-7 flex items-baseline gap-2.5 text-meta text-muted before:size-2 before:shrink-0 before:translate-y-[-1px] before:rounded-full before:bg-accent before:content-['']">
+          {site.availability}
+        </p>
       </HeroShell>
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6">

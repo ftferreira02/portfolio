@@ -17,7 +17,7 @@ export function HeroCourt() {
           width={1600}
           height={1000}
           loading="eager"
-          sizes="(min-width: 768px) 34rem, 100vw"
+          sizes="(min-width: 1024px) 23rem, 100vw"
           className="hero-court-img"
         />
       </ViewTransition>
