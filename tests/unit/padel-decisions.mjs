@@ -95,9 +95,9 @@ test('the tie-break ends in its own decision, with a winning and a losing finish
   }
 });
 
-test('the off-court recovery leaves and re-enters through the fence gap', () => {
+test('the off-court recovery leaves and re-enters through the door beside the net', () => {
   const outside = tieBreak.filter((beat) => beat.at[1] > 10);
   assert.equal(outside.length, 1);
-  const gap = ([x]) => x > 5.2 && x < 6.4; // the fence gap nearest the near-side baseline
-  for (const beat of tieBreak.filter((beat) => beat.run)) for (const route of Object.values(beat.run)) assert(route.every(gap));
+  const door = ([x]) => x > 9.05 && x < 9.65; // the door on the near side of the net (8.75 to 10), with room for the player
+  for (const beat of tieBreak.filter((beat) => beat.run)) for (const route of Object.values(beat.run)) assert(route.every(door));
 });

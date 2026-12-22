@@ -128,6 +128,7 @@ body:has(> header[data-version="match"]) > footer { display: none; }
   .padel-page .modes button[aria-pressed="true"]::after { left: 8px; right: 8px; bottom: 6px; }
   .padel-page .live { font-size: 11px; }
   .padel-page .live b { display: none; }
+  .padel-page .live span { padding: 6px 12px; }
   .padel-page .bug { min-width: 0; max-width: 62%; }
   .padel-page .bug-h { font-size: 11px; gap: 8px; }
   .padel-page .bug .row b { padding-right: 8px; }
@@ -234,7 +235,7 @@ body:has(> header[data-version="match"]) > footer { display: none; }
   .padel-page .choice-close { grid-column: 1; margin-right: 8px; }
   .padel-page .choice-tag { grid-column: 2; }
   .padel-page .shot-choice h2, .padel-page .choice-options { grid-column: 1 / -1; }
-  .padel-page .shot-choice h2 { margin-top: 4px; font-size: 26px; }
+  .padel-page .shot-choice h2 { margin-top: 6px; padding: 7px 14px; border-radius: var(--corner); background: var(--glass); font-size: 22px; }
   /* The situation stays the dialog's description for screen readers; the title says enough on screen. */
   .padel-page .shot-choice > p:not(.choice-tag) { display: none; }
   .padel-page .choice-options { display: flex; justify-content: center; width: 100%; height: 196px; margin-top: 18px; }
