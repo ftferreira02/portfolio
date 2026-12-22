@@ -36,7 +36,7 @@ export function Route({ stops }: { stops: Stop[] }) {
   }, []);
 
   return (
-    <div className="grid items-start gap-5 md:grid-cols-[360px_1fr] md:gap-12">
+    <div className="grid items-start gap-5 md:grid-cols-[240px_minmax(0,1fr)] md:gap-12 lg:grid-cols-[360px_minmax(0,1fr)]">
       <figure
         ref={map}
         aria-hidden="true"

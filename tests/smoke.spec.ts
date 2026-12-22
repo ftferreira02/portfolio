@@ -222,3 +222,11 @@ test("narrow home screens keep navigation inside the viewport", async ({ page })
     }
   }
 });
+
+for (const width of [768, 820]) {
+  test(`the home page fits a ${width}px tablet`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 1024 });
+    await page.goto("/");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
+  });
+}
