@@ -59,6 +59,16 @@ const h3 = "font-display text-[clamp(1.5rem,2.6vw,1.9rem)] font-medium tracking-
 /** A group heading inside a section, between h2 and the project titles. */
 const h3Group = "font-display text-[1.4rem] font-medium tracking-[-0.01em]";
 
+/** Each project's main link: the arrow marks it apart from the underlined secondary links beside it. */
+function ProjectLink({ project }: { project: { slug: string; linkLabel: string } }) {
+  return (
+    <Link href={`/projects/${project.slug}`} className="group inline-flex items-center gap-2 hover:text-accent">
+      <ArrowDot />
+      <span className="underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-current">{project.linkLabel}</span>
+    </Link>
+  );
+}
+
 export default function Home() {
   return (
     <>
@@ -127,10 +137,7 @@ export default function Home() {
               </p>
               <TechList items={memoria.stack} className="block text-meta text-muted" />
               <div className="mt-group flex flex-wrap items-center gap-x-6 gap-y-2 font-medium">
-                <Link href={`/projects/${memoria.slug}`} className="group inline-flex items-center gap-2 hover:text-accent">
-                  <ArrowDot />
-                  <span className="underline decoration-transparent underline-offset-4 transition-colors group-hover:decoration-current">{memoria.linkLabel}</span>
-                </Link>
+                <ProjectLink project={memoria} />
                 {memoria.links?.map((l) => (
                   <a key={l.href} href={l.href} rel="noopener noreferrer" className="underline underline-offset-4 hover:text-accent">
                     {l.label}
@@ -150,9 +157,7 @@ export default function Home() {
               <p className="max-w-[58ch]">I built academic-record validation and batch imports for a university diploma platform, plus the flow students use to claim a verifiable diploma into their wallet.</p>
               <TechList items={edufiable.stack} className="mt-group block text-meta text-muted" />
               <div className="mt-group font-medium">
-                <Link href={`/projects/${edufiable.slug}`} className="underline underline-offset-4 hover:text-accent">
-                  {edufiable.linkLabel}
-                </Link>
+                <ProjectLink project={edufiable} />
               </div>
             </div>
             <ImportDemo />
@@ -166,10 +171,8 @@ export default function Home() {
               </p>
               <p className="max-w-[58ch]">A platform that rewards students for taking part in their association&apos;s activities. On the team&apos;s web app I built the activity calendar and pages, the QR check-in organisers use at the door, the first leaderboard and the points history.</p>
               <TechList items={quests.stack} className="mt-group block text-meta text-muted" />
-              <div className="mt-group flex flex-wrap gap-x-6 gap-y-2 font-medium">
-                <Link href={`/projects/${quests.slug}`} className="underline underline-offset-4 hover:text-accent">
-                  {quests.linkLabel}
-                </Link>
+              <div className="mt-group flex flex-wrap items-center gap-x-6 gap-y-2 font-medium">
+                <ProjectLink project={quests} />
                 {quests.links?.map((l) => (
                   <a key={l.href} href={l.href} rel="noopener noreferrer" className="underline underline-offset-4 hover:text-accent">
                     {l.label}
