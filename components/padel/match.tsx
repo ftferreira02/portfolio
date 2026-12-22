@@ -73,7 +73,7 @@ export function PadelMatch() {
         <h2 id="padel-choice-title" data-match="choice-title" aria-live="polite" />
         <p id="padel-choice-situation" data-match="choice-situation" />
         <div className="choice-options" data-match="choice-options" />
-        <p className="choice-note">You’re Francisco’s partner in yellow. The portfolio continues, win or lose.</p>
+        <p className="choice-note">You’re Francisco’s partner, and you call the shots for you both. The portfolio continues, win or lose.</p>
       </dialog>
       <NavDisclosure className="result-details" summaryClassName="result-summary" summary={<span data-match="result-summary" role="status">Last point · Why?</span>}>
         <p className="choice-feedback" data-match="choice-feedback" hidden />

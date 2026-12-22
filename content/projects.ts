@@ -26,7 +26,7 @@ export const projects: Project[] = [
     description:
       "How I adapted a research lifelog retrieval system into a personal photo app: asynchronous ingestion, Days and Trips, face recognition and conversational hybrid search.",
     stats: [
-      { value: "120/120", label: "study tasks found within 3 min" },
+      { value: "120/120", label: "study tasks completed within 3 min" },
       { value: "91.5", label: "mean SUS score" },
       { value: "10", label: "people, own photo libraries" },
     ],
@@ -41,9 +41,9 @@ export const projects: Project[] = [
     context: "Instituto de Telecomunicações · BLOCKCHAIN.PT",
     period: "Mar – Jul 2026",
     summary:
-      "Universities issue diplomas as W3C Verifiable Credentials on EBSI. I built the import that checks academic records before they become credentials, and the flow students use to claim one into their wallet.",
+      "Universities issue diplomas as W3C Verifiable Credentials on EBSI. I built the import steps that check academic records before they become credentials, and connected the flow students use to claim one into their wallet.",
     description:
-      "The academic-record batch import and OID4VCI credential-claim flow I built for Edufiable, a platform that issues diplomas as W3C Verifiable Credentials on EBSI.",
+      "My work on the academic-record batch import and OID4VCI credential-claim flow of Edufiable, a platform that issues diplomas as W3C Verifiable Credentials on EBSI.",
     stats: [],
     sections: ["The problem", "What I built", "What it changed"],
     stack: ["Next.js", "TypeScript", "Express", "Prisma", "PostgreSQL"],

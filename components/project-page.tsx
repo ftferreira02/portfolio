@@ -14,7 +14,7 @@ export function ProjectPage({ project, children }: { project: Project; children:
       <header className="pt-5 md:pt-11">
         <div className="flex flex-wrap items-center gap-x-6">
           <Link href="/#work" className="inline-flex min-h-11 items-center text-meta text-muted underline-offset-4 hover:text-text hover:underline">
-            All work
+            All projects
           </Link>
           <MatchReturn />
         </div>

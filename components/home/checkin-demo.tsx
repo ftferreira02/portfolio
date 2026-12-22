@@ -31,7 +31,7 @@ const ranked = (points: Points) => [...people].sort((a, b) => points[b.id] - poi
 const ordinal = ["1st", "2nd", "3rd", "4th"];
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
-const doneMessage = `Three scans, three attendances logged. ${ranked(endPoints)[0].name.split(" ")[0]} is the new first place.`;
+const doneMessage = `Three scans, three attendances logged. ${ranked(endPoints)[0].name.split(" ")[0]} is now in first place.`;
 const ROW = 40;
 
 function hash(n: number) {

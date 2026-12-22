@@ -95,7 +95,7 @@ test("the check-in demo starts on the result, replays once in view, and stops", 
   await expect(page.getByText("3 of 3 checked in")).toBeAttached();
   await page.getByText("Git workshop, at the door").scrollIntoViewIfNeeded();
   await expect(page.getByText(/Tiago goes from 4th to 2nd/)).toBeVisible({ timeout: 10000 });
-  await expect(page.getByText(/Rui is the new first place/)).toBeVisible({ timeout: 20000 });
+  await expect(page.getByText(/Rui is now in first place/)).toBeVisible({ timeout: 20000 });
   await expect(page.getByRole("button", { name: "Scan again" })).toBeVisible();
   await expect(page.getByRole("list", { name: "Leaderboard" }).getByRole("listitem").first()).toHaveText("Rui S., 160 points");
 });

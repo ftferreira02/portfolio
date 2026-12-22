@@ -154,7 +154,7 @@ export default function Home() {
               <p className="mt-1 mb-group text-meta text-muted tabular-nums">
                 {edufiable.context.replace(" · ", ", ")}, {edufiable.period}
               </p>
-              <p className="max-w-[58ch]">I built academic-record validation and batch imports for a university diploma platform, plus the flow students use to claim a verifiable diploma into their wallet.</p>
+              <p className="max-w-[58ch]">On a platform for verifiable university diplomas, I built the import steps that check academic records before anything is issued, and connected the flow students use to claim a diploma into their wallet.</p>
               <TechList items={edufiable.stack} className="mt-group block text-meta text-muted" />
               <div className="mt-group font-medium">
                 <ProjectLink project={edufiable} />
