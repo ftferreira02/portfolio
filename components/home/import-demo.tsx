@@ -26,7 +26,7 @@ const badges: Record<Check, [string, string]> = {
   wait: ["text-muted", "…"],
   valid: ["badge-valid", "valid"],
   update: ["badge-update", "will update"],
-  error: ["badge-error", "duplicate in file"],
+  error: ["badge-error", "duplicate"],
   created: ["badge-done", "created"],
   updated: ["badge-done", "updated"],
 };

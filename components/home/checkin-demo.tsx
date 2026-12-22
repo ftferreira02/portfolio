@@ -176,7 +176,7 @@ export function CheckinDemo() {
           ) : null}
           {phase.kind === "ok" ? (
             <div className="scan-ok absolute inset-0 flex flex-col items-center justify-center gap-0.5 p-2 text-center">
-              <svg viewBox="0 0 24 24" className="mb-1 size-8 rounded-full bg-accent p-1.5 text-on-accent" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <svg viewBox="0 0 24 24" className="mb-1 size-8 rounded-full bg-fill p-1.5 text-on-accent" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M5 12.5l4.5 4.5L19 7.5" />
               </svg>
               <span className="text-sm font-medium">{phase.person.name}</span>

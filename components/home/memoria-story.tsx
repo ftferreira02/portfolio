@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { FoundScene, Scene } from "@/components/home/memoria-scene";
+import { Scene } from "@/components/home/memoria-scene";
 import { dayCount, filterLabels, parse, photos, search, type FilterKey, type Filters } from "@/lib/memoria-demo";
 
 /** The example search, in the pieces MEMORIA reads. Each piece adds its filters as the visitor scrolls. */
@@ -178,7 +178,7 @@ export function MemoriaStory({ title }: { title: React.ReactNode }) {
         <div className="mt-3 mb-3 flex min-h-[70px] flex-wrap content-start items-center gap-1.5 text-sm text-muted sm:min-h-[32px]">
           {keys.length ? (
             <>
-              <span>I understood:</span>
+              <span className="max-sm:sr-only">I understood:</span>
               {keys.map((k) => (
                 <span key={k} className="demo-chip">
                   {filterLabels[k]} <b>{String(filters[k])}</b>
@@ -203,21 +203,17 @@ export function MemoriaStory({ title }: { title: React.ReactNode }) {
               }}
               className={`demo-tile ${keys.length ? (hitIds.has(p.id) ? "is-hit" : "is-out") : ""}`}
             >
+              <Scene photo={p} />
               {isFound && hitIds.has(p.id) ? (
-                <>
-                  {p.kind === "padel" ? <FoundScene dusk={p.id !== hits[0].id} /> : <Scene kind={p.kind} id={p.id} />}
-                  <span className="memoria-when">
-                    {p.place}, {monthNames[p.month - 1]} {p.year}
-                  </span>
-                </>
-              ) : (
-                <Scene kind={p.kind} id={p.id} />
-              )}
+                <span className="memoria-when">
+                  {p.place}, {monthNames[p.month - 1]} {p.year}
+                </span>
+              ) : null}
             </div>
           ))}
         </div>
 
-        <div className="mt-3 flex min-h-[3em] flex-wrap items-baseline justify-between gap-x-6 text-[0.92rem] text-muted tabular-nums sm:min-h-[1.5em]">
+        <div className="mt-3 flex min-h-[3em] flex-wrap items-baseline justify-between gap-x-6 text-sm text-muted tabular-nums sm:min-h-[1.5em]">
           <p>
             {keys.length === 0 ? (
               <>

@@ -34,7 +34,7 @@ export function MessageUnderstanding() {
           <PhoneStep>
             <ul role="list" className="flex list-none flex-wrap gap-2">
               {[labels.what, labels.who, labels.when].map((label) => (
-                <li key={label} className="rounded-full bg-accent px-3.5 py-1.5 text-[14px] font-bold text-on-accent">
+                <li key={label} className="rounded-full bg-fill px-3.5 py-1.5 text-[14px] font-bold text-on-accent">
                   {label}
                 </li>
               ))}

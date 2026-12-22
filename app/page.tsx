@@ -54,10 +54,10 @@ const stops: Stop[] = [
 ]
   .sort((x, y) => y.since.localeCompare(x.since));
 
-const h2 = "font-display text-[clamp(2.25rem,5vw,3.5rem)] leading-[1.05] font-medium tracking-[-0.02em]";
+const h2 = "font-display text-title leading-[1.05] font-medium tracking-[-0.02em]";
 const h3 = h2;
 /** A group heading inside a section, between h2 and the project titles. */
-const h3Group = "font-display text-[1.4rem] font-medium tracking-[-0.01em]";
+const h3Group = "font-display text-xl font-medium tracking-[-0.01em]";
 
 /** Each project's main link: the arrow marks it apart from the underlined secondary links beside it. */
 function ProjectLink({ project }: { project: { slug: string; linkLabel: string } }) {
@@ -80,7 +80,7 @@ export default function Home() {
           <span className="mb-4 block text-xl leading-snug tracking-normal text-muted">{site.headline}</span>{" "}
           {site.opening}
         </h1>
-        <p className="mt-6 max-w-[40ch] text-lg text-pretty text-muted">
+        <p className="mt-6 max-w-[40ch] text-xl leading-snug text-pretty text-muted">
           {site.openingNote} {site.intro}
         </p>
         <div className="mt-9 flex flex-wrap items-center gap-3 font-medium">
@@ -192,7 +192,7 @@ export default function Home() {
           <div className="grid grid-cols-1 gap-8 pt-6 md:grid-cols-2 md:gap-10">
             {alsoBuilt.map((p) => (
               <div key={p.title}>
-                <h4 className="flex flex-wrap items-baseline gap-x-3 text-lg font-semibold">
+                <h4 className="flex flex-wrap items-baseline gap-x-3 font-semibold">
                   {p.title}
                   {p.status ? <span className="text-sm font-normal text-muted">{p.status}</span> : null}
                 </h4>
@@ -225,11 +225,11 @@ export default function Home() {
       {/* Contact: the one diagonal on the page */}
       <section id="contact" aria-labelledby="contact-title" className="contact-band mt-section">
         <div className="mx-auto max-w-6xl px-4 py-20 sm:px-6 sm:py-24">
-          <h2 id="contact-title" className="font-display text-[clamp(2rem,5vw,3.4rem)] leading-[1.05] font-medium tracking-[-0.02em]">
+          <h2 id="contact-title" className="font-display text-title leading-[1.05] font-medium tracking-[-0.02em]">
             Let&apos;s talk
           </h2>
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <a href={`mailto:${site.email}`} className="font-display text-[clamp(1.1rem,3.4vw,1.6rem)] break-all underline underline-offset-4 hover:text-accent">
+            <a href={`mailto:${site.email}`} className="font-display text-xl break-all underline underline-offset-4 hover:text-accent">
               {site.email}
             </a>
             <CopyEmail email={site.email} />

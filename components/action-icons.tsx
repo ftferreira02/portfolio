@@ -19,7 +19,7 @@ export function ArrowRight({ className = "size-4" }: { className?: string }) {
 /** A round arrow mark for links that open a page about the work. */
 export function ArrowDot({ className = "size-6" }: { className?: string }) {
   return (
-    <span className={`inline-flex shrink-0 items-center justify-center rounded-full bg-accent text-on-accent ${className}`} aria-hidden="true">
+    <span className={`inline-flex shrink-0 items-center justify-center rounded-full bg-fill text-on-accent ${className}`} aria-hidden="true">
       <ArrowRight className="size-3.5" />
     </span>
   );
