@@ -4,6 +4,9 @@ export const site = {
   url: process.env.NEXT_PUBLIC_SITE_URL ?? "https://ftferreira.vercel.app",
   headline: "Hi, I'm Francisco",
   tagline: "Frontend developer building web interfaces, including for AI-powered products.",
+  /** The home page's large first line; `tagline` is the same idea as one full sentence. */
+  opening: "Frontend developer building web interfaces",
+  openingNote: "Including for AI-powered products.",
   intro: "MSc in Software Engineering, University of Aveiro.",
   availability: "Available for full-time roles",
   description:

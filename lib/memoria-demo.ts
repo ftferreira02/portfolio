@@ -112,10 +112,3 @@ export const filterLabels: Record<FilterKey, string> = {
   season: "When",
   year: "Year",
 };
-
-/** What the demo types, and the order it takes the filters off again. */
-export const script: { text: string; peel: FilterKey[] }[] = [
-  { text: "padel with friends last summer", peel: ["season", "what", "who", "year"] },
-  { text: "beach in Madeira 2024", peel: ["year", "what", "where"] },
-  { text: "dinner in Aveiro", peel: ["what", "where"] },
-];

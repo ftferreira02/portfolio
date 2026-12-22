@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 const pages = [
   { path: "/", h1: /Hi, I.m Francisco/ },
@@ -69,16 +69,39 @@ test("metadata files are served", async ({ request }) => {
   }
 });
 
-test("the MEMORIA demo plays when scrolled to and widens the results as filters come off", async ({ page }) => {
+/** Scrolls to a point in the MEMORIA story: 0 is where it pins, 1 is where it lets go. */
+async function scrollStory(page: Page, at: number) {
+  await page.locator(".memoria-story").evaluate((el, at) => {
+    const stage = el.firstElementChild as HTMLElement;
+    const start = el.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(stage).top);
+    scrollTo({ top: start + (el.clientHeight - stage.offsetHeight) * at, behavior: "instant" });
+  }, at);
+}
+
+test("the MEMORIA story narrows the photos as you scroll and widens them on the way back", async ({ page }) => {
   await page.goto("/");
-  // Scroll the whole demo card into view: it only starts once most of it is on screen.
-  await page.locator("form[aria-label='MEMORIA demo']").locator("..").evaluate((el) => el.scrollIntoView({ block: "center" }));
-  const found = page.locator("p", { hasText: /photos? across/ });
-  await expect(page.getByText("I understood:")).toBeVisible({ timeout: 8000 });
-  await expect(found).toContainText("2 photos", { timeout: 8000 });
-  await expect(found).toContainText("4 photos", { timeout: 8000 });
-  await page.getByRole("button", { name: "Pause" }).first().click();
-  await expect(page.getByRole("button", { name: "Play demo" })).toBeVisible();
+  const stage = page.locator(".memoria-stage");
+  await scrollStory(page, 0);
+  await expect(stage.getByText("All 24 photos")).toBeVisible();
+  await scrollStory(page, 0.45);
+  await expect(stage.getByText("6 photos", { exact: true })).toBeInViewport();
+  await scrollStory(page, 0.95);
+  await expect(stage.getByText("2 photos", { exact: true })).toBeInViewport();
+  await scrollStory(page, 0.45);
+  await expect(stage.getByText("6 photos", { exact: true })).toBeVisible();
+});
+
+test("a visitor's own MEMORIA search stays put while scrolling", async ({ page }) => {
+  await page.goto("/");
+  await scrollStory(page, 1);
+  await page.locator("#demo-q").fill("beach in Madeira 2024");
+  await page.locator("#demo-q").press("Enter");
+  const found = page.locator(".memoria-stage").getByText("2 photos", { exact: true });
+  await expect(found).toBeVisible();
+  await expect(page.getByRole("button", { name: "Remove Where filter" })).toBeVisible();
+  await scrollStory(page, 0.2);
+  await expect(page.locator("#demo-q")).toHaveValue("beach in Madeira 2024");
+  await expect(found).toBeVisible();
 });
 
 test("the import demo starts on the result, replays once in view, and stops", async ({ page }) => {
@@ -107,7 +130,8 @@ test.describe("with reduced motion", () => {
     await page.goto("/");
     await page.waitForTimeout(2500);
     await expect(page.locator("p", { hasText: /photos? across/ })).toContainText("2 photos");
-    await expect(page.getByRole("button", { name: "Play demo" })).toBeVisible();
+    // Nothing to scroll through: the story is an ordinary block.
+    expect(await page.locator(".memoria-story").evaluate((el) => el.clientHeight - (el.firstElementChild as HTMLElement).offsetHeight)).toBe(0);
     await page.locator("ol[aria-label='Import steps']").scrollIntoViewIfNeeded();
     await page.waitForTimeout(1500);
     await expect(page.getByText(/Batch completed/)).toBeVisible();
