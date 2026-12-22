@@ -4,40 +4,46 @@
     /* Chrome: one navy ramp, two text roles and two hairlines */
     --deep: #0a0f24; --panel: #121a2e; --raised: #1b2440; --hover: #232e4f;
     --text-2: #c0c7da; --dim: #98a1bd; --line: rgba(255, 255, 255, 0.12); --line-strong: rgba(255, 255, 255, 0.2);
-    --shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    --shadow: 0 6px 20px rgba(3, 7, 24, 0.35);
+    --glass: rgba(10, 16, 42, 0.92); --corner: 8px;
     --cond: var(--font-padel-display), "Arial Narrow", system-ui, sans-serif;
     font-family: var(--font-padel-body), system-ui, sans-serif; line-height: 1.35;
     display: grid; grid-template-rows: minmax(0, 1fr) auto auto auto; gap: 8px; min-height: 0; width: 100%; height: 100%; max-width: 1200px; margin: 0 auto; padding: 12px; border-radius: var(--radius, 12px);
-    background: #10131d; color: #fff; outline: none;
+    background: #10131d; color: #fff; outline: none; text-rendering: geometricPrecision;
   }
-  .padel-page .view { grid-row: 1; min-height: 0; position: relative; border-radius: 6px; overflow: hidden; background: var(--deep); }
+  .padel-page .view { grid-row: 1; min-height: 0; position: relative; border-radius: 12px; overflow: hidden; background: var(--deep); }
   .padel-page .view canvas { display: block; width: 100%; height: 100%; }
+  /* Darker corners hold the eye on the court. */
+  .padel-page .view::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 52%, transparent 58%, rgba(5, 9, 30, 0.42) 100%); }
+  .padel-page .view > :not(canvas) { z-index: 1; }
   .padel-page .punch { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: #fff; }
 
   /* Score bug: a fixed width, so it doesn't change size between chapters */
-  .padel-page .bug { position: absolute; left: 3%; top: 5%; min-width: 248px; font-family: var(--cond); text-transform: uppercase; box-shadow: var(--shadow); display: grid; grid-template-columns: 12px 1fr minmax(52px, auto); }
-  .padel-page .bug-h { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 16px; padding: 4px 10px; background: var(--team); color: var(--ink); font-weight: 700; font-size: 12px; letter-spacing: 0.06em; }
-  .padel-page .bug .row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; background: var(--navy); font-weight: 700; font-size: 20px; letter-spacing: 0.02em; }
+  .padel-page .bug { position: absolute; left: 3%; top: 5%; min-width: 248px; font-family: var(--cond); text-transform: uppercase; box-shadow: var(--shadow); display: grid; grid-template-columns: 16px 1fr minmax(48px, auto); border-radius: var(--corner); overflow: hidden; background: var(--glass); }
+  .padel-page .bug-h { grid-column: 1 / -1; display: flex; justify-content: space-between; gap: 16px; padding: 4px 10px; padding: 6px 12px 5px; color: var(--text-2); font-weight: 700; font-size: 12px; letter-spacing: 0.06em; border-bottom: 1px solid var(--line); }
+  .padel-page .bug-h span + span { color: var(--team); }
+  .padel-page .bug .row { display: grid; grid-column: 1 / -1; grid-template-columns: subgrid; align-items: center; font-weight: 700; font-size: 20px; letter-spacing: 0.02em; }
   .padel-page .bug .row + .row { border-top: 1px solid var(--line); }
-  .padel-page .bug .row i { width: 8px; height: 8px; margin-left: 8px; border-radius: 50%; }
+  .padel-page .bug .row i { width: 8px; height: 8px; margin-left: 12px; border-radius: 50%; }
   .padel-page .bug .row i.on { background: var(--team); }
   .padel-page .bug .row b { padding: 4px 16px 4px 8px; font-weight: 700; }
-  .padel-page .bug .pt { align-self: stretch; display: grid; place-items: center; padding: 0 8px; background: var(--paper); color: var(--ink); font-weight: 800; font-size: 20px; font-variant-numeric: tabular-nums; }
-  .padel-page .live { position: absolute; right: 3%; top: 5%; display: flex; align-items: stretch; font-family: var(--cond); font-weight: 800; font-size: 15px; letter-spacing: 0.08em; text-transform: uppercase; box-shadow: var(--shadow); }
-  .padel-page .live span { padding: 4px 8px; background: var(--hot); display: flex; align-items: center; gap: 8px; }
-  .padel-page .live span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #fff; }
-  .padel-page .live b { padding: 4px 12px; background: var(--paper); color: var(--ink); font-weight: 800; }
+  .padel-page .bug .pt { align-self: stretch; display: grid; place-items: center; padding: 0 8px; background: rgba(255, 255, 255, 0.1); color: #fff; font-weight: 800; font-size: 22px; font-variant-numeric: tabular-nums; }
+  .padel-page .bug .row i.on ~ .pt { background: var(--team); color: var(--ink); }
+  .padel-page .live { position: absolute; right: 3%; top: 5%; display: flex; align-items: stretch; font-family: var(--cond); font-weight: 800; font-size: 15px; letter-spacing: 0.06em; text-transform: uppercase; box-shadow: var(--shadow); border-radius: var(--corner); background: var(--glass); }
+  .padel-page .live span { padding: 6px 0 6px 12px; display: flex; align-items: center; gap: 8px; }
+  .padel-page .live span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #ff4b3e; }
+  .padel-page .live b { padding: 6px 12px 6px 10px; color: var(--text-2); font-weight: 700; }
 
   /* Lower third */
-  .padel-page .l3 { position: absolute; left: 3%; bottom: 6%; width: min(480px, 50%); filter: drop-shadow(0 8px 24px rgba(0, 0, 0, 0.4)); }
-  .padel-page .l3-tag { display: inline-block; padding: 4px 24px 4px 12px; background: var(--hot); font-family: var(--cond); font-weight: 800; font-size: 16px; letter-spacing: 0.08em; text-transform: uppercase; clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 100%, 0 100%); }
-  .padel-page .l3-main { position: relative; padding: 12px 20px 12px 16px; background: var(--paper); color: var(--ink); border-left: 8px solid var(--team); }
+  .padel-page .l3 { position: absolute; left: 3%; bottom: 6%; width: min(480px, 50%); border-radius: var(--corner); overflow: hidden; background: var(--glass); box-shadow: var(--shadow); }
+  .padel-page .l3-tag { padding: 14px 20px 0; color: var(--team); font-family: var(--cond); font-weight: 700; font-size: 16px; line-height: 1; letter-spacing: 0.05em; text-transform: uppercase; }
+  .padel-page .l3-main { position: relative; padding: 8px 20px 16px; color: #fff; }
   .padel-page .l3 h2 { margin: 0; font-family: var(--cond); font-weight: 800; font-size: clamp(22px, 2.8vw, 34px); line-height: 0.98; text-transform: uppercase; letter-spacing: 0.005em; text-wrap: balance; }
-  .padel-page .l3 p { margin: 8px 0 0; font-size: clamp(13px, 1.2vw, 15px); line-height: 1.38; font-weight: 500; color: #2a3350; }
+  .padel-page .l3 p { margin: 8px 0 0; font-size: clamp(13px, 1.2vw, 15px); line-height: 1.45; font-weight: 500; color: #d3daec; }
   .padel-page .l3 .links { display: flex; flex-wrap: wrap; gap: 4px 20px; margin-top: 8px; font-weight: 600; font-size: 15px; }
-  .padel-page .l3 a { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+  .padel-page .l3 a { color: var(--team); text-decoration: underline; text-underline-offset: 3px; }
   .padel-page .l3 a:hover { text-decoration-thickness: 2px; }
-  .padel-page .l3 .timer { position: absolute; left: 0; bottom: 0; height: 4px; width: 0; background: var(--hot); }
+  .padel-page .l3 .timer { position: absolute; left: 0; bottom: 0; height: 3px; width: 0; background: var(--team); }
   .padel-page .l3.right { left: auto; right: 3%; }
   .padel-page .l3.end { left: 3%; bottom: 3%; }
   .padel-page .l3.end .links { justify-content: flex-start; }
@@ -51,25 +57,25 @@
   .padel-page .wipe div { display: flex; align-items: stretch; transform: skewX(-10deg); box-shadow: var(--shadow); }
   .padel-page .wipe span { padding: 8px 24px; background: var(--navy); font-weight: 700; font-size: clamp(18px, 3vw, 34px); letter-spacing: 0.05em; display: grid; place-items: center; }
   .padel-page .wipe b { padding: 4px 28px; background: var(--team); color: var(--ink); font-weight: 800; font-size: clamp(34px, 6.5vw, 78px); line-height: 1; display: grid; place-items: center; }
-  .padel-page .speed { position: absolute; right: 3%; bottom: 8%; opacity: 0; pointer-events: none; display: flex; font-family: var(--cond); text-transform: uppercase; font-weight: 800; box-shadow: var(--shadow); }
-  .padel-page .speed span { padding: 4px 12px; background: var(--navy); font-size: 16px; letter-spacing: 0.08em; display: grid; place-items: center; }
-  .padel-page .speed b { padding: 4px 12px; background: var(--paper); color: var(--ink); font-size: 26px; }
+  .padel-page .speed { position: absolute; right: 3%; bottom: 8%; opacity: 0; pointer-events: none; display: flex; font-family: var(--cond); text-transform: uppercase; font-weight: 800; box-shadow: var(--shadow); border-radius: var(--corner); background: var(--glass); }
+  .padel-page .speed span { padding: 6px 0 6px 14px; color: var(--text-2); font-size: 16px; letter-spacing: 0.08em; display: grid; place-items: center; }
+  .padel-page .speed b { padding: 6px 14px 6px 10px; color: var(--team); font-size: 26px; line-height: 1.1; font-variant-numeric: tabular-nums; }
 
   /* Controls: Next is the one primary; everything else shares one quiet style */
   .padel-page .bottom { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; grid-row: 3; min-width: 0; margin: 0; font-family: var(--cond); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 700; }
   .padel-page button { font: inherit; color: inherit; cursor: pointer; letter-spacing: inherit; text-transform: inherit; }
-  .padel-page .next { min-height: 46px; min-width: 128px; padding: 0 24px; border: 0; border-radius: 4px; background: var(--team); color: var(--ink); font-weight: 800; font-size: 20px; transition: background-color 0.15s ease; }
+  .padel-page .next { min-height: 46px; min-width: 128px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--team); color: var(--ink); font-weight: 800; font-size: 20px; transition: background-color 0.15s ease; }
   .padel-page .next:hover { background: #ffe14a; }
   .padel-page .next:active { transform: translateY(1px); }
-  .padel-page .back, .padel-page .settings-summary { min-height: 44px; padding: 0 10px; border: 0; border-radius: 4px; background: transparent; color: var(--dim); font: 700 14px var(--cond); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; transition: color 0.15s ease, background-color 0.15s ease; }
+  .padel-page .back, .padel-page .settings-summary { min-height: 44px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: var(--dim); font: 700 14px var(--cond); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; transition: color 0.15s ease, background-color 0.15s ease; }
   .padel-page [data-match="sound"][aria-pressed="true"] { color: #fff; }
   .padel-page .back:hover:not(:disabled), .padel-page .settings-summary:hover, .padel-page .match-settings[open] .settings-summary { color: #fff; background: var(--raised); }
   .padel-page .progress { display: flex; gap: 4px; flex: 1 1 60px; min-width: 48px; }
-  .padel-page .progress i { flex: 1; height: 4px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
+  .padel-page .progress i { flex: 1; height: 5px; border-radius: 3px; background: rgba(255, 255, 255, 0.14); overflow: hidden; }
   .padel-page .progress i b { display: block; height: 100%; width: 0; background: var(--team); }
   /* The mode switch reads as plain words; the chosen one is lit with an underline in the team colour */
   .padel-page .modes { display: flex; gap: 2px; padding: 0 8px; border-inline: 1px solid var(--line); font-size: 14px; letter-spacing: 0.06em; }
-  .padel-page .modes button { position: relative; min-height: 44px; padding: 0 10px; border: 0; border-radius: 4px; background: transparent; color: var(--dim); transition: color 0.15s ease, background-color 0.15s ease; }
+  .padel-page .modes button { position: relative; min-height: 44px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: var(--dim); transition: color 0.15s ease, background-color 0.15s ease; }
   .padel-page .modes button:hover:not(:disabled):not([aria-pressed="true"]) { color: #fff; background: var(--raised); }
   .padel-page .modes button[aria-pressed="true"] { color: #fff; }
   .padel-page .modes button[aria-pressed="true"]::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: 8px; height: 2px; background: var(--team); }
@@ -80,7 +86,7 @@
   @media (max-width: 600px) {
     .padel-page .view { display: grid; grid-template-rows: minmax(0, 1fr) auto; overflow: hidden; background: var(--deep); }
     .padel-page .view canvas { grid-row: 1; min-height: 0; width: 100%; height: 100%; border-radius: 6px; }
-    .padel-page .l3, .padel-page .l3.end { position: relative; left: auto; bottom: auto; transform: none; width: auto; min-height: 0; margin: 0; grid-row: 2; text-align: left; filter: none; }
+    .padel-page .l3, .padel-page .l3.end { position: relative; left: auto; bottom: auto; transform: none; width: auto; min-height: 0; margin: 0; grid-row: 2; text-align: left; border-radius: 0; box-shadow: none; }
     .padel-page .bug { left: 8px; top: 8px; } .padel-page .bug .row { font-size: 15px; }
     .padel-page .live { right: 8px; top: 8px; }
     .padel-page .speed, .padel-page .punch { display: none; }
@@ -156,9 +162,9 @@ body:has(> header[data-version="match"]) > footer { display: none; }
 
 @media (max-width: 600px) {
   .padel-page .l3 h2 { font-size: 22px; }
-  .padel-page .l3 p { font-size: 12px; line-height: 1.35; margin-top: 4px; }
-  .padel-page .l3-main { padding: 8px 12px; border-left-width: 4px; }
-  .padel-page .l3-tag { font-size: 12px; padding: 2px 12px; }
+  .padel-page .l3 p { font-size: 14px; line-height: 1.35; margin-top: 4px; }
+  .padel-page .l3-main { padding: 5px 12px 12px; }
+  .padel-page .l3-tag { font-size: 14px; padding: 10px 12px 0; }
   .padel-page .l3 .links { font-size: 12px; gap: 4px 16px; margin-top: 4px; }
 }
 @media (max-height: 600px) and (min-width: 601px) {
@@ -178,12 +184,11 @@ body:has(> header[data-version="match"]) > footer { display: none; }
 }
 
 /* A dedicated baseline keeps commentary below either lower third. */
-.padel-page .commentary { position: absolute; bottom: 0; left: 0; right: 0; height: 34px; padding: 6px 16px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; background: #0b1230ed; color: #fff8e9; font: 600 18px/22px var(--cond); pointer-events: none; }
+.padel-page .commentary { position: absolute; bottom: 0; left: 0; right: 0; height: 34px; padding: 6px 16px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; background: linear-gradient(transparent, rgba(6, 10, 30, 0.85)); color: #fff; font: 600 18px/22px var(--cond); pointer-events: none; }
 .padel-page .commentary[hidden], .padel-page .progress i[hidden] { display: none; }
-.padel-page .l3.end .l3-main { border-color: #d3a936; background: #f5ebcf; }
 @media (max-width: 600px), (max-height: 600px) { .padel-page .commentary { display: none; } }
 
-.padel-page .commentary::before { content: "COMMENTARY"; background: var(--team); color: var(--ink); font-weight: 800; font-size: 14px; padding: 2px 8px; margin-right: 12px; }
+.padel-page .commentary::before { content: "Commentary"; color: var(--team); margin-right: 10px; }
 @media (min-width: 601px) and (min-height: 601px) { .padel-page .l3:not(.end) { bottom: max(6%, 44px); } }
 
 
@@ -203,16 +208,18 @@ body:has(> header[data-version="match"]) > footer { display: none; }
 
 .padel-page .shot-choice { margin: 0; padding: 0; border: 0; color: #fff; background: none; }
 .padel-page .shot-choice > .choice-note { display: none; }
-.padel-page .choice-tag { display: inline-block; margin: 0; padding: 3px 12px; background: var(--team); color: var(--ink); font: 800 15px var(--cond); letter-spacing: 0.08em; text-transform: uppercase; }
+.padel-page .choice-tag { display: inline-block; margin: 0; padding: 0; color: var(--team); font: 800 16px var(--cond); letter-spacing: 0.08em; text-transform: uppercase; }
 .padel-page .choice-close { min-height: 32px; padding: 2px 10px; border: 1px solid var(--line-strong); border-radius: 4px; background: var(--panel); color: var(--text-2); font: 600 13px var(--font-padel-body), system-ui, sans-serif; text-transform: none; letter-spacing: 0; transition: color 0.15s ease, border-color 0.15s ease; }
 .padel-page .choice-close:hover { color: #fff; border-color: rgba(255, 255, 255, 0.4); }
 .padel-page .shot-choice h2 { margin: 0; font: 800 20px/1.1 var(--cond); text-transform: uppercase; letter-spacing: 0.02em; }
 .padel-page .shot-choice > p:not(.choice-tag) { margin: 0; color: var(--text-2); font-size: 13px; line-height: 1.4; }
-.padel-page .choice-options button { position: relative; display: flex; flex-direction: column; padding: 8px; border: 3px solid #fff; border-radius: 10px; background: #fff; color: var(--ink); text-align: left; text-transform: none; letter-spacing: 0; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5); transition: transform 0.18s ease, border-color 0.15s ease, box-shadow 0.15s ease; }
+.padel-page .choice-options button { position: relative; display: flex; flex-direction: column; padding: 8px; border: 3px solid #fff; border-radius: 12px; background: #fff; color: var(--ink); text-align: left; text-transform: none; letter-spacing: 0; box-shadow: 0 12px 28px rgba(0, 0, 0, 0.5); transition: transform 0.18s ease, border-color 0.15s ease, box-shadow 0.15s ease; }
 .padel-page .shot-icon { display: block; width: 100%; height: 56px; border-radius: 6px; background: linear-gradient(160deg, #2f6fe0, #1d4fb8); }
+.padel-page .shot-icon line { stroke: rgba(255, 255, 255, 0.45); stroke-width: 2; }
+.padel-page .shot-icon circle { fill: var(--team); }
 .padel-page .shot-icon path { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
 .padel-page .choice-options strong { margin-top: 8px; font: 800 20px/1 var(--cond); text-transform: uppercase; }
-.padel-page .choice-options span { margin-top: 4px; color: #4a5370; font-size: 12px; line-height: 1.35; }
+.padel-page .choice-options span { margin-top: 4px; color: #414a66; font-size: 13px; line-height: 1.35; }
 .padel-page .choice-options i { margin-top: auto; color: #5f6884; font: 800 12px var(--cond); font-style: normal; }
 .padel-page .choice-options button[aria-pressed="true"] { border-color: var(--team); }
 .padel-page .choice-options button:focus-visible { outline-offset: 3px; }
@@ -220,17 +227,18 @@ body:has(> header[data-version="match"]) > footer { display: none; }
 @media (min-width: 1000px) {
   /* The hand takes the right corner, so the caption keeps to the left while a shot is chosen. */
   .padel-page .padel-match[data-pending-choice]:not([data-pending-choice=""]) .l3 { left: 3%; right: auto; }
-  .padel-page .shot-choice { position: absolute; inset: auto calc(var(--court-right, 0px) + 20px) calc(var(--court-bottom, 0px) + 16px) auto; width: 440px; max-height: none; overflow: visible; padding-bottom: 28px; /* room for the fanned cards' tilt */ }
+  .padel-page .shot-choice { position: absolute; inset: auto calc(var(--court-right, 0px) + 20px) calc(var(--court-bottom, 0px) + 16px) auto; width: 476px; max-height: none; overflow: visible; padding-bottom: 28px; /* room for the fanned cards' tilt */ }
   /* Header row: "Back to match" beside the tag, then the title strap, then the hand. */
-  .padel-page .shot-choice[open] { display: grid; grid-template-columns: 1fr auto; align-items: center; justify-items: end; text-align: right; filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35)); }
+  .padel-page .shot-choice[open] { display: grid; grid-template-columns: 1fr auto; align-items: center; justify-items: end; text-align: right; text-shadow: 0 2px 10px rgba(3, 7, 24, 0.7); }
+  .padel-page .choice-options { text-shadow: none; }
   .padel-page .choice-close { grid-column: 1; margin-right: 8px; }
   .padel-page .choice-tag { grid-column: 2; }
   .padel-page .shot-choice h2, .padel-page .choice-options { grid-column: 1 / -1; }
-  .padel-page .shot-choice h2 { margin-top: 4px; padding: 4px 10px; background: var(--navy); }
+  .padel-page .shot-choice h2 { margin-top: 4px; font-size: 26px; }
   /* The situation stays the dialog's description for screen readers; the title says enough on screen. */
   .padel-page .shot-choice > p:not(.choice-tag) { display: none; }
   .padel-page .choice-options { display: flex; justify-content: center; width: 100%; height: 196px; margin-top: 18px; }
-  .padel-page .choice-options button { width: 136px; height: 182px; margin: 0 2px; transform-origin: 50% 120%; }
+  .padel-page .choice-options button { width: 148px; height: 186px; margin: 0 2px; transform-origin: 50% 120%; }
   .padel-page .choice-options button:nth-child(1) { transform: rotate(-9deg) translateY(10px); }
   .padel-page .choice-options button:nth-child(3) { transform: rotate(9deg) translateY(10px); }
   .padel-page .choice-options button:nth-child(2) { transform: translateY(-6px); }
@@ -258,6 +266,7 @@ body:has(> header[data-version="match"]) > footer { display: none; }
   .padel-page .choice-options button { min-height: 68px; padding: 6px 8px; border-width: 2px; border-radius: 8px; box-shadow: none; }
   .padel-page .shot-icon { position: absolute; right: 6px; top: 7px; width: 34px; height: 16px; background: none; }
   .padel-page .shot-icon path { stroke: #1d4fb8; stroke-width: 7; }
+  .padel-page .shot-icon :is(line, circle) { display: none; }
   .padel-page .choice-options strong { margin-top: 0; padding-right: 34px; font-size: 18px; }
   .padel-page .choice-options span { font-size: 11px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
   .padel-page .choice-options i { display: none; }

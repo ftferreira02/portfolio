@@ -286,7 +286,7 @@ test("Next and autoplay wait for a decision, then play the selected shot", async
 test("the court, controls and shot choices stay in the viewport without scrolling", async ({ page }) => {
   // Each viewport starts a fresh match instead of resuming the previous one.
   await page.addInitScript(() => sessionStorage.removeItem("padel:resume"));
-  test.setTimeout(120000);
+  test.setTimeout(240000); // six full matches: the software renderer needs about two minutes
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const [width, height] of [[1536, 704], [1366, 768], [2000, 920], [390, 844], [320, 568], [844, 390]]) {
     await page.setViewportSize({ width, height });
