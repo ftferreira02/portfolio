@@ -67,7 +67,7 @@ test("client navigation unmounts the court and a return visit starts a fresh mat
   // Leaving the match must leave its dark mode behind too.
   await expect(page.getByRole("contentinfo")).toBeVisible();
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(247, 249, 252)");
-  await page.getByRole("link", { name: /^Serve/ }).click();
+  await page.getByRole("link", { name: /^Play my portfolio/ }).click();
   await expect(page).toHaveURL("/padel?serve=1");
   await expect(match).toHaveAttribute("data-ready", "true", { timeout: 20000 });
   await expect(match).toHaveAttribute("data-beat", "0");
@@ -237,7 +237,7 @@ test("a project link leaves the match and both ways back resume the same shot an
 
   // Serve on the home page still starts a fresh match.
   await page.goto("/");
-  await page.getByRole("link", { name: /^Serve/ }).click();
+  await page.getByRole("link", { name: /^Play my portfolio/ }).click();
   await expect(match).toHaveAttribute("data-ready", "true", { timeout: 20000 });
   await expect(match).toHaveAttribute("data-beat", "0");
 });
@@ -348,7 +348,7 @@ test("a choice can be dismissed to read the caption and reopened without scrolli
 test("Serve on the home page opens the match and plays the first serve", async ({ page }) => {
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  await page.getByRole("link", { name: /^Serve/ }).click();
+  await page.getByRole("link", { name: /^Play my portfolio/ }).click();
   await expect(page).toHaveURL("/padel?serve=1");
   const match = page.locator(matchSelector);
   await expect(match).toHaveAttribute("data-ready", "true", { timeout: 20000 });

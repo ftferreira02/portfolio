@@ -16,7 +16,7 @@ const projectLink = (slug: string, title: string) => [{ href: `/projects/${slug}
 // These keys join the biography to the choreography. Changing copy never changes a rally.
 export const matchStory = {
   bonus: { title: "Secret tie-break unlocked", body: "Four wins together earned us an encore!" },
-  hello: { title: site.headline, body: `${site.role} in ${site.location}. This is the quick version of my portfolio: play as my partner and see the highlights.` },
+  hello: { title: site.headline, body: `${site.role} in ${site.location}. This is my portfolio as a padel game: play as my partner, choose the shots and see the highlights.` },
   approach: { title: site.tagline, body: "I work across the stack when a product needs it, from the database to machine learning features." },
   tools: { title: "My day to day", body: `${site.dayToDay.join(", ")}.` },
   madeira: { title: "It started in Madeira", body: `${education[1].degree}, ${education[1].school}, ${education[1].period}.` },
