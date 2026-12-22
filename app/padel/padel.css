@@ -15,6 +15,7 @@
   .padel-page .view canvas { display: block; width: 100%; height: 100%; }
   /* Darker corners hold the eye on the court. */
   .padel-page .view::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at 50% 52%, transparent 58%, rgba(5, 9, 30, 0.42) 100%); }
+  .padel-page .view { isolation: isolate; } /* its layers never cover the shot cards */
   .padel-page .view > :not(canvas) { z-index: 1; }
   .padel-page .punch { position: absolute; inset: 0; pointer-events: none; opacity: 0; background: #fff; }
 
@@ -228,6 +229,7 @@ body:has(> header[data-version="match"]) > footer { display: none; }
 @media (min-width: 1000px) {
   /* The hand takes the right corner, so the caption keeps to the left while a shot is chosen. */
   .padel-page .padel-match[data-pending-choice]:not([data-pending-choice=""]) .l3 { left: 3%; right: auto; }
+  .padel-page .padel-match:has(.shot-choice[open]) .l3 { left: 3%; right: auto; } /* also when Back reopens a choice */
   .padel-page .shot-choice { position: absolute; inset: auto calc(var(--court-right, 0px) + 20px) calc(var(--court-bottom, 0px) + 16px) auto; width: 476px; max-height: none; overflow: visible; padding-bottom: 28px; /* room for the fanned cards' tilt */ }
   /* Header row: "Back to match" beside the tag, then the title strap, then the hand. */
   .padel-page .shot-choice[open] { display: grid; grid-template-columns: 1fr auto; align-items: center; justify-items: end; text-align: right; text-shadow: 0 2px 10px rgba(3, 7, 24, 0.7); }
