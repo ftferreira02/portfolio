@@ -23,7 +23,11 @@ export function HeroCourt() {
       </ViewTransition>
       <span className="hero-court-bug" aria-hidden="true">The quick version</span>
       <span className="hero-court-caption" aria-hidden="true">
-        <span className="hero-court-line">My highlights in a 2-minute padel match</span>
+        <span className="hero-court-line">
+          <span>
+            My highlights in a <span className="whitespace-nowrap">2-minute</span> padel match
+          </span>
+        </span>
         <span className="hero-court-serve">Serve</span>
       </span>
     </Link>
