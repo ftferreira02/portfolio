@@ -75,7 +75,7 @@ export default function Home() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
 
       {/* Hero: who I am, over a field that reacts to the pointer */}
-      <HeroShell>
+      <HeroShell projects={index.map(({ project }) => project.title)}>
         <h1 className="font-display leading-[1.02] font-medium tracking-[-0.02em]">
           <span className="mb-4 block text-xl leading-snug tracking-normal text-muted">{site.headline}</span>{" "}
           {site.opening}
@@ -83,17 +83,17 @@ export default function Home() {
         <p className="mt-6 max-w-[40ch] text-xl leading-snug text-pretty text-muted">
           {site.openingNote} {site.intro}
         </p>
-        <div className="mt-9 flex flex-wrap items-center gap-3 font-medium">
+        <div className="mt-8 flex flex-wrap items-center gap-3">
           <a href="#contact" className="btn-primary">
             Get in touch
           </a>
           <a href={site.cv} className="btn-secondary">
             Download CV <ArrowDown />
           </a>
+          <p className="flex items-baseline gap-2.5 text-meta text-muted before:size-2 before:shrink-0 before:translate-y-[-1px] before:rounded-full before:bg-accent before:content-[''] max-sm:mt-2 max-sm:w-full sm:ml-3">
+            {site.availability}
+          </p>
         </div>
-        <p className="mt-7 flex items-baseline gap-2.5 text-meta text-muted before:size-2 before:shrink-0 before:translate-y-[-1px] before:rounded-full before:bg-accent before:content-['']">
-          {site.availability}
-        </p>
       </HeroShell>
 
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -126,13 +126,20 @@ export default function Home() {
           </ul>
 
           <div id={memoria.slug} className="scroll-mt-16 pt-12 pb-10">
-            <MemoriaStory title={<h3 className={h3}>{memoria.title}</h3>} />
+            <MemoriaStory
+              title={
+                <>
+                  <h3 className={h3}>{memoria.title}</h3>
+                  <p className="mt-2 text-xl leading-snug">A personal photo app that finds moments from a description.</p>
+                </>
+              }
+            />
             <div className="mt-6 grid grid-cols-1 gap-x-12 gap-y-6 lg:grid-cols-2">
               <div>
                 <p className="mb-group text-meta text-muted tabular-nums">
                   {memoria.context.replace(" · ", ", ")}, {memoria.period}
                 </p>
-                <p className="max-w-[58ch]">A personal photo app that finds moments from a description. I rebuilt the frontend and extended the backend for uploads, photo organisation, and search with editable filters.</p>
+                <p className="max-w-[58ch]">I rebuilt the frontend and extended the backend for uploads, photo organisation, and search with editable filters.</p>
                 <TechList items={memoria.stack} className="mt-group block text-meta text-muted" />
               </div>
               <div>

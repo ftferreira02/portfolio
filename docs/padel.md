@@ -2,8 +2,9 @@
 
 The playful padel introduction lives at `/padel`; the full portfolio stays at `/`. They are two versions of one site:
 
-- The header carries a **Portfolio | Match** switch on every page (inside the menu on phones).
-- The home hero shows a still of the court (`public/padel/court.webp`, the match's opening frame). Its Serve button goes to `/padel?serve=1`, the still grows into the live court through a shared `ViewTransition`, and the first serve plays by itself unless motion is reduced.
+- The header carries a **Portfolio | Padel match** switch on every page (inside the menu on phones).
+- The home page presents the match as the quick version of the portfolio, next to a card for the full version; the match's closing card links back to `/#work`.
+- The home hero shows a still of the court (`public/padel/court-wide.webp`, the match's opening frame). Its Serve button goes to `/padel?serve=1`, the still grows into the live court through a shared `ViewTransition`, and the first serve plays by itself unless motion is reduced.
 - `/padel` is a dark, full-screen page. `padel.css` darkens the page and hides the footer through the header's `data-version="match"` attribute (not through `.padel-page`, which Next keeps in the document, hidden, after you navigate away); the header drops the section links and theme toggle there and keeps the switch and the CV, which are also the way out without JavaScript or WebGL.
 
 Keep the match page focused on the match, without a duplicate biography or project list underneath. If the court's opening frame changes, retake the stills with `scripts/padel-stills.mjs`.
