@@ -109,7 +109,14 @@
 /* ---------- Base ---------- */
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 5rem;
+  /* No taller than the header: Next takes a page starting above this line for scrolled, and moves it. */
+  scroll-padding-top: 4rem;
+}
+/* The rest of the gap above a linked section. */
+@layer base {
+  main [id] {
+    scroll-margin-top: 1rem;
+  }
 }
 
 body {
@@ -706,89 +713,153 @@ p {
   }
 }
 
-/* ---------- Home: hero court ---------- */
-.hero-court {
-  --court-cond: var(--font-padel-display), "Arial Narrow", system-ui, sans-serif;
-  position: relative;
-  display: block;
-  overflow: hidden;
-  isolation: isolate;
-  aspect-ratio: 16 / 10;
+/* ---------- Home: the ball that opens the padel match ---------- */
+.hero-ball {
+  --size: 5.5rem;
+  --from-x: -2rem;
+  --from-y: -4rem;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
   border-radius: var(--radius-card);
-  background: #0a0f24;
-  color: #0b1020;
-  box-shadow: 0 8px 24px rgb(0 0 0 / 0.12);
-  font-family: var(--court-cond);
-  text-transform: uppercase;
 }
-.hero-court-img {
+.hero-ball-text {
+  max-width: 21rem;
+}
+.hero-ball-title {
+  display: block;
+  text-decoration: underline transparent;
+  text-underline-offset: 4px;
+  transition: text-decoration-color 0.15s ease;
+}
+.hero-ball:hover .hero-ball-title,
+.hero-ball:focus-visible .hero-ball-title {
+  text-decoration-color: currentColor;
+}
+.hero-ball-trail {
+  display: none;
+}
+.hero-ball-spot {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: var(--size);
+  height: var(--size);
+}
+.hero-ball-x,
+.hero-ball-y {
+  display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transition: transform 0.3s var(--ease-out);
 }
-.hero-court:hover .hero-court-img,
-.hero-court:focus-visible .hero-court-img {
-  transform: scale(1.02);
+.hero-ball-y {
+  overflow: visible;
 }
-.hero-court-bug {
+.hero-ball-shadow {
   position: absolute;
-  left: 4%;
-  top: 6%;
-  padding: 2px 9px;
-  background: #ffd60a;
-  font-weight: 800;
-  font-size: 0.75rem;
-  letter-spacing: 0.06em;
+  inset: auto 4% -7%;
+  height: 15%;
+  border-radius: 50%;
+  background: rgb(11 16 32 / 0.16);
 }
-.hero-court-caption {
-  position: absolute;
-  left: 4%;
-  right: 4%;
-  bottom: 6%;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  filter: drop-shadow(0 8px 24px rgb(0 0 0 / 0.4));
+[data-theme="dark"] .hero-ball-shadow {
+  background: rgb(255 255 255 / 0.12);
 }
-.hero-court-line {
-  display: flex;
-  align-items: center;
-  padding: 10px 14px;
-  border-left: 6px solid #ffd60a;
-  background: #fff;
-  font-weight: 800;
-  font-size: 1.05rem;
-  line-height: 1;
-  text-wrap: balance;
-}
-.hero-court-serve {
-  display: flex;
-  align-items: center;
-  padding: 0 16px;
-  background: #ffd60a;
-  font-weight: 800;
-  font-size: 1.15rem;
-  letter-spacing: 0.04em;
-  transition: background-color 0.15s ease;
-}
-.hero-court:hover .hero-court-serve {
-  background: #ffe14a;
-}
-.hero-court-serve::after {
-  content: "";
-  margin-left: 10px;
-  border-left: 0.5em solid currentColor;
-  border-block: 0.34em solid transparent;
-}
-@media (prefers-reduced-motion: reduce) {
-  .hero-court-img {
-    transition: none;
+@media (min-width: 1024px) {
+  /* The ball has landed at the end of its trail, with the words beside it. */
+  .hero-ball {
+    --size: 6.75rem;
+    --from-x: -150px;
+    --from-y: -250px;
+    position: relative;
+    align-items: flex-end;
+    height: 23rem;
+    padding: 0 0 1rem 4rem;
+  }
+  .hero-ball-trail {
+    position: absolute;
+    display: block;
+    left: calc(4rem + var(--size) / 2 - 150px);
+    bottom: calc(1rem + var(--size) + 0.4rem);
+    width: 150px;
+    height: 250px;
+    color: var(--accent);
+    opacity: 0.75;
   }
 }
-/* The still grows into the live court when the match opens. */
-::view-transition-group(padel-court) {
-  animation-duration: 450ms;
-  animation-timing-function: var(--ease-out);
+@media (prefers-reduced-motion: no-preference) {
+  /* Falls along the trail (even sideways, faster and faster down), then two small bounces. */
+  .hero-ball-x {
+    animation: hero-ball-x 0.55s linear both;
+  }
+  .hero-ball-y {
+    animation: hero-ball-y 1.35s both;
+  }
+  .hero-ball-shadow {
+    animation: hero-ball-shadow 0.55s ease-in both;
+  }
+  .hero-ball:hover .hero-ball-spot {
+    transform: translateY(-6px);
+  }
+  .hero-ball-spot {
+    transition: transform 0.25s var(--ease-out);
+  }
+  .hero-ball.is-hit .hero-ball-x {
+    animation: hero-ball-hit 0.38s cubic-bezier(0.3, 0.1, 0.7, 0.6) forwards;
+  }
+  .hero-ball.is-hit .hero-ball-shadow {
+    opacity: 0;
+    animation: none;
+    transition: opacity 0.15s;
+  }
+}
+@keyframes hero-ball-x {
+  from {
+    transform: translateX(var(--from-x));
+  }
+}
+@keyframes hero-ball-y {
+  0% {
+    transform: translateY(var(--from-y)) rotate(-200deg);
+    animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33);
+  }
+  41% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.33, 0.67, 0.67, 1);
+  }
+  57% {
+    transform: translateY(-2.4rem);
+    animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33);
+  }
+  74% {
+    transform: none;
+    animation-timing-function: cubic-bezier(0.33, 0.67, 0.67, 1);
+  }
+  84% {
+    transform: translateY(-0.7rem);
+    animation-timing-function: cubic-bezier(0.33, 0, 0.67, 0.33);
+  }
+  100% {
+    transform: none;
+  }
+}
+@keyframes hero-ball-shadow {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+/* A squash as it is struck, then up and away. */
+@keyframes hero-ball-hit {
+  0% {
+    transform: none;
+  }
+  14% {
+    transform: scale(1.12, 0.84);
+  }
+  100% {
+    transform: translate(7rem, -100vh) scale(0.55) rotate(260deg);
+  }
 }
 
 /* ---------- Home: hero field ---------- */

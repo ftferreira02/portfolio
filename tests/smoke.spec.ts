@@ -254,3 +254,12 @@ for (const width of [768, 820]) {
     expect(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth)).toBeLessThanOrEqual(0);
   });
 }
+
+test("coming back to the home page through a link starts at its top", async ({ page }) => {
+  await page.goto("/projects/memoria");
+  await page.getByRole("link", { name: "Francisco Ferreira" }).first().click();
+  await expect(page).toHaveURL("/");
+  await expect(page.getByRole("link", { name: /^Hit the ball/ })).toBeInViewport();
+  await page.waitForTimeout(700); // a smooth scroll would have moved by now
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+});

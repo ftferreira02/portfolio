@@ -4,10 +4,10 @@ The playful padel introduction lives at `/padel`; the full portfolio stays at `/
 
 - The header carries a **Portfolio | Padel match** switch on every page (inside the menu on phones).
 - The home page presents the match as the quick version of the portfolio, beside the introduction (the page itself is the full version); the match's closing card links back to `/#work`.
-- The home hero shows a still of the court (`public/padel/court-wide.webp`, the match's opening frame). A "Mini-game" label, the caption and a note under it say what the click opens. Its Play button goes to `/padel?serve=1`, the still grows into the live court through a shared `ViewTransition`, and the first serve plays by itself unless motion is reduced.
+- The home hero has a ball that has bounced onto the page (`components/home/hero-ball.tsx`), with a short note saying it opens a two-minute padel game. Hitting it sends it off the top of the screen, then opens `/padel?serve=1`, where the first serve plays by itself. With reduced motion the ball sits still, the match opens at once and nothing plays by itself.
 - `/padel` is a dark, full-screen page. `padel.css` darkens the page and hides the footer through the header's `data-version="match"` attribute (not through `.padel-page`, which Next keeps in the document, hidden, after you navigate away); the header drops the section links and theme toggle there and keeps the switch and the CV, which are also the way out without JavaScript or WebGL.
 
-Keep the match page focused on the match, without a duplicate biography or project list underneath. If the court's opening frame changes, retake the stills with `scripts/padel-stills.mjs`.
+Keep the match page focused on the match, without a duplicate biography or project list underneath. If the court's opening frame changes, retake the loading still (`public/padel/court.webp`) with `scripts/padel-stills.mjs`.
 
 - `content/padel.ts` owns the caption copy and project links, reusing the site's identity, project statistics and experience data.
 - `lib/padel/choreography.js` owns the four scripted points. Its `contentKey` values join each shot to a caption.

@@ -26,7 +26,7 @@ export function PadelMatch() {
           email: site.email,
           cv: site.cv,
           projectNames: crowdSigns,
-          // Arriving from the Serve button on the home page plays the first serve.
+          // Arriving by hitting the ball on the home page plays the first serve.
           autoServe: new URLSearchParams(window.location.search).has("serve"),
           // Any other arrival (Back from a project page, the header switch) picks up the rally where it stopped.
           resume: !new URLSearchParams(window.location.search).has("serve"),
@@ -45,7 +45,7 @@ export function PadelMatch() {
   return (
     <div ref={root} className="padel-match" tabIndex={0} role="region" aria-label="Padel match portfolio" aria-busy={status === "loading"}>
       {/* The same frame as the still on the home page, so the court grows out of it. */}
-      <ViewTransition name="padel-court">
+      <ViewTransition>
       <div className="view" data-match="view">
         <canvas data-match="gl" aria-label="Animated padel match. Portfolio captions and playback controls follow." role="img" />
         <div className="match-loading" role="status" hidden={status === "ready"}>
