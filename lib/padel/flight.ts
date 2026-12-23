@@ -13,9 +13,7 @@ const CAMERA_UP = "cubic-bezier(0.45, 0, 0.15, 1)";
 const CAMERA_DOWN = "cubic-bezier(0.6, 0, 0.2, 1)";
 
 type Spot = { x: number; y: number; size: number };
-/** Where the ball comes down; `behind` when the player's body hides it there. */
-type Landing = Spot & { behind: boolean };
-type Flight = { land: (spot: Landing | null) => void; landed: Promise<void> };
+type Flight = { land: (spot: Spot | null) => void; landed: Promise<void> };
 let current: Flight | null = null;
 
 const page = () => [...document.querySelectorAll<HTMLElement>("body > header, body > main, body > footer")];
@@ -80,7 +78,7 @@ export function launch(ball: SVGSVGElement, open: () => void) {
   ], { duration: UP_MS, easing: "cubic-bezier(0.3, 0, 0.2, 1)" });
   void rise.finished.then(() => { if (!over) open(); }, () => {});
 
-  function land(spot: Landing | null) {
+  function land(spot: Spot | null) {
     if (over || landing) return;
     landing = true;
     // Two frames, so the court's first drawing is on screen before the view comes down to it.
@@ -94,7 +92,7 @@ export function launch(ball: SVGSVGElement, open: () => void) {
         // Sideways evenly, downwards faster and faster, then into his hand.
         const frames = Array.from({ length: 13 }, (_, i) => {
           const u = i / 12, mix = (a: number, b: number, v: number) => a + (b - a) * v;
-          return { opacity: spot.behind && u > 0.95 ? 0 : 1, transform: at({ x: mix(apex.x, spot.x, u), y: mix(apex.y, spot.y, u * u), size: mix(apex.size, spot.size, 1 - (1 - u) ** 2) }, full, 0) };
+          return { transform: at({ x: mix(apex.x, spot.x, u), y: mix(apex.y, spot.y, u * u), size: mix(apex.size, spot.size, 1 - (1 - u) ** 2) }, full, 0) };
         });
         move(flyer, frames, { duration: DOWN_MS });
       } else move(flyer, [{ opacity: 1 }, { opacity: 0 }], { duration: 250 });
@@ -108,7 +106,7 @@ export function launch(ball: SVGSVGElement, open: () => void) {
 }
 
 /** Brings a ball in flight down: to its place on the court, or just out of sight without one. */
-export const land = (spot: Landing | null) => current?.land(spot);
+export const land = (spot: Spot | null) => current?.land(spot);
 /** Settles once nothing is in the air. */
 export const landed = () => current?.landed ?? Promise.resolve();
 /** How far the page is held below its place while the ball is in the air. */

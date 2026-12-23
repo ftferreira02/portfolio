@@ -31,9 +31,9 @@ export function PadelMatch() {
           resume: !new URLSearchParams(window.location.search).has("serve"),
           serveAfter: landed(),
           cast: castModels,
-          onCourt: (x, y, size, behind) => {
+          onCourt: (x, y, size) => {
             const box = element.querySelector("canvas")!.getBoundingClientRect();
-            land({ x: box.left + x, y: box.top - pageDrop() + y, size, behind });
+            land({ x: box.left + x, y: box.top - pageDrop() + y, size });
           },
           onError: () => { land(null); if (!cancelled) setStatus("error"); },
         });
