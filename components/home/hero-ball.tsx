@@ -3,38 +3,34 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-
-/** How long the ball flies before the match opens; matches `hero-ball-hit` in globals.css. */
-const FLIGHT_MS = 380;
+import { launch } from "@/lib/padel/flight";
+import { preloadMatch } from "@/lib/padel/load";
 
 /**
- * The way into the padel match: a ball that has bounced onto the page. Hitting it sends it
- * off the top of the screen and opens the match, where the first serve is played.
+ * The way into the padel match: a ball that has bounced onto the page. Hitting it sends the
+ * view up after it and down onto the court (lib/padel/flight), where the first serve is played.
  */
 export function HeroBall() {
   const router = useRouter();
+  const ball = useRef<SVGSVGElement>(null);
   const [hit, setHit] = useState(false);
-  const flight = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   // Next can keep this page in the document, hidden, after leaving it: put the ball back for the return.
-  useEffect(
-    () => () => {
-      clearTimeout(flight.current);
-      setHit(false);
-    },
-    [],
-  );
+  useEffect(() => () => setHit(false), []);
 
   return (
     <Link
       href="/padel?serve=1"
       className={`hero-ball${hit ? " is-hit" : ""}`}
+      onPointerEnter={preloadMatch}
+      onFocus={preloadMatch}
       onNavigate={(event) => {
-        if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+        preloadMatch();
+        if (!ball.current || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
         event.preventDefault();
         if (hit) return;
         setHit(true);
-        flight.current = setTimeout(() => router.push("/padel?serve=1"), FLIGHT_MS);
+        launch(ball.current, () => router.push("/padel?serve=1"));
       }}
     >
       <svg className="hero-ball-trail" viewBox="0 0 150 250" fill="none" aria-hidden="true">
@@ -43,7 +39,7 @@ export function HeroBall() {
       <span className="hero-ball-spot" aria-hidden="true">
         <span className="hero-ball-shadow" />
         <span className="hero-ball-x">
-          <svg className="hero-ball-y" viewBox="0 0 100 100">
+          <svg ref={ball} className="hero-ball-y" viewBox="0 0 100 100">
             <defs>
               <clipPath id="hero-ball-clip">
                 <circle cx="50" cy="50" r="46" />

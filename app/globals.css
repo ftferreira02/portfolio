@@ -23,6 +23,11 @@
   /* Filled shapes with white on top: buttons, arrow marks. */
   --fill: #2f5797;
   --fill-strong: #244780;
+  /* The match's sky, for the flight from the ball to the court. */
+  --sky: linear-gradient(#2f62b8, #7fb2ea 55%, #ffdfb0 92%);
+  --hill-far: #6f8cc4;
+  --hill-near: #10142a;
+  --ball-shadow: rgb(11 16 32 / 0.16);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -47,6 +52,10 @@
     --on-accent: #ffffff;
     --fill: #2b68d8;
     --fill-strong: #225ac0;
+    --sky: linear-gradient(#050818, #141a44 55%, #474a8c 92%);
+    --hill-far: #1c2150;
+    --hill-near: #0b0e20;
+    --ball-shadow: rgb(255 255 255 / 0.12);
   }
 }
 
@@ -71,6 +80,10 @@
   --on-accent: #ffffff;
     --fill: #2b68d8;
     --fill-strong: #225ac0;
+    --sky: linear-gradient(#050818, #141a44 55%, #474a8c 92%);
+    --hill-far: #1c2150;
+    --hill-near: #0b0e20;
+    --ball-shadow: rgb(255 255 255 / 0.12);
 }
 
 @theme inline {
@@ -760,10 +773,7 @@ p {
   inset: auto 4% -7%;
   height: 15%;
   border-radius: 50%;
-  background: rgb(11 16 32 / 0.16);
-}
-[data-theme="dark"] .hero-ball-shadow {
-  background: rgb(255 255 255 / 0.12);
+  background: var(--ball-shadow);
 }
 @media (min-width: 1024px) {
   /* The ball has landed at the end of its trail, with the words beside it. */
@@ -804,14 +814,6 @@ p {
   .hero-ball-spot {
     transition: transform 0.25s var(--ease-out);
   }
-  .hero-ball.is-hit .hero-ball-x {
-    animation: hero-ball-hit 0.38s cubic-bezier(0.3, 0.1, 0.7, 0.6) forwards;
-  }
-  .hero-ball.is-hit .hero-ball-shadow {
-    opacity: 0;
-    animation: none;
-    transition: opacity 0.15s;
-  }
 }
 @keyframes hero-ball-x {
   from {
@@ -849,17 +851,69 @@ p {
     transform: scale(0.4);
   }
 }
-/* A squash as it is struck, then up and away. */
-@keyframes hero-ball-hit {
-  0% {
-    transform: none;
+/* Once hit, the ball in flight is a copy above the page. */
+.hero-ball.is-hit .hero-ball-spot {
+  visibility: hidden;
+}
+
+/* The flight from the ball to the court (lib/padel/flight.ts). The colours are the match's own sky. */
+.flight-sky {
+  position: fixed;
+  z-index: 60;
+  inset: 0;
+  overflow: hidden;
+  background: var(--sky);
+  color: #fff;
+}
+.flight-sky svg {
+  position: absolute;
+  inset: auto 0 0;
+  width: 100%;
+  height: 24%;
+}
+.flight-sky path {
+  fill: var(--hill-far);
+}
+.flight-sky path + path {
+  fill: var(--hill-near);
+}
+/* Only a slow download gets words. */
+.flight-sky p {
+  position: absolute;
+  inset: 58% 0 auto;
+  text-align: center;
+  font-size: var(--text-xl);
+  animation: flight-words 0.4s 2s both;
+}
+.flight-sky.is-leaving p {
+  visibility: hidden;
+}
+@keyframes flight-words {
+  from {
+    opacity: 0;
   }
-  14% {
-    transform: scale(1.12, 0.84);
+}
+.flight-ball {
+  position: fixed;
+  z-index: 61;
+  top: 0;
+  left: 0;
+  pointer-events: none;
+}
+.flight-ball > div {
+  animation: flight-spin 0.9s linear infinite;
+}
+.flight-ball svg {
+  animation: none;
+}
+@keyframes flight-spin {
+  to {
+    transform: rotate(360deg);
   }
-  100% {
-    transform: translate(7rem, -100vh) scale(0.55) rotate(260deg);
-  }
+}
+/* While the match waits below the screen, it must not make the page scroll. */
+html.ball-flying:has(header[data-version="match"]) {
+  overflow: hidden;
 }
 
 /* ---------- Home: hero field ---------- */

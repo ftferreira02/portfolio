@@ -12,5 +12,7 @@ async function open(width, height) {
   return page;
 }
 const opening = await open(1440, 901);
+// Only the court: the captions and score are drawn over it by the page itself.
+await opening.addStyleTag({ content: ".view > :not(canvas) { visibility: hidden !important; }" });
 await opening.locator(".view").screenshot({ path: `${out}/court.png` });
 await browser.close();

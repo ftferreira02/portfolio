@@ -1,9 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useRef, useState, ViewTransition } from "react";
+import { useEffect, useRef, useState } from "react";
 import { matchStory, crowdSigns } from "@/content/padel";
 import { site } from "@/content/site";
+import { land, landed, pageDrop } from "@/lib/padel/flight";
+import { takeMatch } from "@/lib/padel/load";
 import { NavDisclosure } from "@/components/nav-disclosure";
 
 export function PadelMatch() {
@@ -16,11 +18,8 @@ export function PadelMatch() {
     const element = root.current;
     async function start() {
       try {
-        // The modelled players download alongside the engine; if they fail, the match uses its built-in ones.
-        const cast = import("@/lib/padel/cast").then(({ loadCast }) => loadCast()).catch(() => null);
-        const { mountMatch } = await import("@/lib/padel/engine");
+        const [{ mountMatch }, castModels] = await takeMatch();
         await document.fonts.ready;
-        const castModels = await cast;
         if (cancelled || !element) return;
         dispose = mountMatch(element, matchStory, {
           email: site.email,
@@ -30,11 +29,17 @@ export function PadelMatch() {
           autoServe: new URLSearchParams(window.location.search).has("serve"),
           // Any other arrival (Back from a project page, the header switch) picks up the rally where it stopped.
           resume: !new URLSearchParams(window.location.search).has("serve"),
+          serveAfter: landed(),
           cast: castModels,
-          onError: () => { if (!cancelled) setStatus("error"); },
+          onCourt: (x, y, size, behind) => {
+            const box = element.querySelector("canvas")!.getBoundingClientRect();
+            land({ x: box.left + x, y: box.top - pageDrop() + y, size, behind });
+          },
+          onError: () => { land(null); if (!cancelled) setStatus("error"); },
         });
         setStatus("ready");
       } catch {
+        land(null);
         if (!cancelled) setStatus("error");
       }
     }
@@ -44,8 +49,6 @@ export function PadelMatch() {
 
   return (
     <div ref={root} className="padel-match" tabIndex={0} role="region" aria-label="Padel match portfolio" aria-busy={status === "loading"}>
-      {/* The same frame as the still on the home page, so the court grows out of it. */}
-      <ViewTransition>
       <div className="view" data-match="view">
         <canvas data-match="gl" aria-label="Animated padel match. Portfolio captions and playback controls follow." role="img" />
         <div className="match-loading" role="status" hidden={status === "ready"}>
@@ -66,7 +69,6 @@ export function PadelMatch() {
         <div className="speed" data-match="speed" aria-hidden="true"><span data-match="speedL">Smash</span><b data-match="speedV">0</b></div>
         <div className="l3" data-match="card" aria-live="polite" aria-atomic="true" />
       </div>
-      </ViewTransition>
       <dialog className="shot-choice" data-match="choice" hidden aria-labelledby="padel-choice-title" aria-describedby="padel-choice-situation">
         <button type="button" className="choice-close" data-match="choice-close">Back to match</button>
         <p className="choice-tag" aria-hidden="true">Pick a shot</p>

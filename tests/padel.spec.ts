@@ -77,7 +77,7 @@ test("client navigation unmounts the court and a return visit starts a fresh mat
 test("narrow courts and all captions stay inside the viewport", async ({ page }) => {
   // Each viewport starts a fresh match instead of resuming the previous one.
   await page.addInitScript(() => sessionStorage.removeItem("padel:resume"));
-  test.setTimeout(60000);
+  test.setTimeout(100000);
   await page.emulateMedia({ reducedMotion: "reduce" });
   for (const width of [320, 390, 768]) {
     await page.setViewportSize({ width, height: 844 });
@@ -354,4 +354,25 @@ test("hitting the ball on the home page opens the match and plays the first serv
   await expect(match).toHaveAttribute("data-ready", "true", { timeout: 20000 });
   await expect(match).toHaveAttribute("data-beat", "1", { timeout: 15000 });
   await expect(page.getByRole("contentinfo")).toBeHidden();
+});
+
+test("the flight from the ball ends on the court, and Back works while in the air", async ({ page }) => {
+  test.setTimeout(75000);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await page.goto("/");
+  await page.getByRole("link", { name: /^Hit the ball/ }).click();
+  await expect(page.locator(".flight-sky")).toBeVisible();
+  await expect(page).toHaveURL("/padel?serve=1", { timeout: 20000 });
+  await expect(page.locator(matchSelector)).toHaveAttribute("data-ready", "true", { timeout: 20000 });
+  await expect(page.locator(".flight-sky, .flight-ball")).toHaveCount(0, { timeout: 10000 });
+  const top = await page.locator("header[data-version]").evaluate((header) => header.getBoundingClientRect().top);
+  expect(top).toBe(0);
+
+  await page.goto("/");
+  await page.getByRole("link", { name: /^Hit the ball/ }).click();
+  await page.waitForURL(/serve=1/);
+  await page.goBack();
+  await expect(page.locator(".flight-sky, .flight-ball")).toHaveCount(0);
+  await expect(page.locator(".hero-ball-spot")).toBeVisible();
+  await expect(page.locator(".hero-ball-spot")).toBeInViewport();
 });

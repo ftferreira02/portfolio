@@ -110,7 +110,13 @@ body:has(> header[data-version="match"]) > footer { display: none; }
 .padel-page .match-loading > * { justify-self: center; padding: 8px 16px; background: #0b1230e6; }
 .padel-page .match-loading p { max-width: 38ch; }
 .padel-page .match-loading a { color: var(--team); text-decoration: underline; text-underline-offset: 4px; }
-.padel-page .match-loading[hidden] { display: none; }
+/* The court fades in over its still, and only a slow download gets words. */
+.padel-page .match-loading { transition: opacity 0.35s, visibility 0.35s; }
+.padel-page .match-loading > * { animation: match-loading-words 0.3s 0.8s both; }
+.padel-page .match-loading[hidden] { display: grid; opacity: 0; visibility: hidden; }
+.padel-page .match-loading[hidden] > * { display: none; }
+@keyframes match-loading-words { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .padel-page .match-loading { transition: none; } }
 .padel-page .bottom button:disabled { opacity: 0.55; cursor: default; }
 @media (max-width: 600px) {
   .padel-page { padding: 0 12px 12px; }
