@@ -262,15 +262,16 @@ test("replaying a decision replaces its result without awarding the point twice"
 });
 
 test("Next and autoplay wait for a decision, then play the selected shot", async ({ page }) => {
-  test.setTimeout(75000);
+  test.setTimeout(120000);
   await page.goto("/padel");
   const match = page.locator(matchSelector);
   await expect(match).toHaveAttribute("data-ready", "true", { timeout: 20000 });
+  // In the software renderer one shot takes about 11 seconds when the computer is busy.
   const nextButton = match.locator('[data-match="next"]');
   await nextButton.click();
-  await expect(match).toHaveAttribute("data-beat", "1", { timeout: 10000 });
+  await expect(match).toHaveAttribute("data-beat", "1", { timeout: 30000 });
   await nextButton.click();
-  await expect(match).toHaveAttribute("data-pending-choice", "tools", { timeout: 10000 });
+  await expect(match).toHaveAttribute("data-pending-choice", "tools", { timeout: 30000 });
   await match.getByRole("button", { name: "Back to match" }).click();
   await match.getByRole("button", { name: "Auto", exact: true }).click();
   await expect(match.locator('[data-match="next"]')).toHaveText("Choose your shot");
