@@ -53,7 +53,7 @@ The 3D arena follows the root `data-theme`, falling back to `prefers-color-schem
 
 ## Round 2 broadcast polish
 
-The match opens on Ferreira's face, with the ball in his free hand and the low evening sun in front of him; as he serves, the camera swings round his open side to the wide view (`openingShot` in `engine.js`, and the `k === 0` branch of `placeCamera` for portrait screens). The glass shader calculates what it would reflect (stands, sky, lamps at night) rather than rendering the arena again: a captured reflection added about 250 ms to the start. Nothing is drawn until the setup is finished, and the crowd's seats are only recalculated while it moves.
+The glass shader calculates what it would reflect (stands, sky, lamps at night) rather than rendering the arena again: a captured reflection added about 250 ms to the start. Nothing is drawn until the setup is finished, and the crowd's seats are only recalculated while it moves.
 
 Night explicitly tints the arena toon materials and glass, with lit towers and court lights, soft glows and court pools. The crowd is muted (mostly blues, darker at night) so the players stay the brightest thing on screen. Placards are fixed uniform planes on sticks attached to occupied seats, using the loaded display font; no camera-facing sprites. Instanced skin-coloured arms appear only on fans who are up in the travelling wave, raised in a V along their row. The wave plays behind the normal celebration shot; the camera does not cut to the stands. 
 
