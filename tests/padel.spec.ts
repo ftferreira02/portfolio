@@ -71,7 +71,7 @@ test("client navigation unmounts the court and a return visit starts a fresh mat
   await expect(page.getByRole("contentinfo")).toBeVisible();
   await expect(page.locator("body")).toHaveCSS("background-color", "rgb(247, 249, 252)");
   await page.getByRole("link", { name: /^Hit the ball/ }).click();
-  await expect(page).toHaveURL("/padel?serve=1");
+  await expect(page).toHaveURL("/padel?serve=1", { timeout: 20000 }); // building the court without a graphics card can block the page for seconds
   await expect(match).toHaveAttribute("data-ready", "true", { timeout: 20000 });
   await expect(match).toHaveAttribute("data-beat", "0");
   expect(errors).toEqual([]);
@@ -353,7 +353,7 @@ test("hitting the ball on the home page opens the match and plays the first serv
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   await page.getByRole("link", { name: /^Hit the ball/ }).click();
-  await expect(page).toHaveURL("/padel?serve=1");
+  await expect(page).toHaveURL("/padel?serve=1", { timeout: 20000 }); // building the court without a graphics card can block the page for seconds
   const match = page.locator(matchSelector);
   await expect(match).toHaveAttribute("data-ready", "true", { timeout: 20000 });
   await expect(match).toHaveAttribute("data-beat", "1", { timeout: 15000 });

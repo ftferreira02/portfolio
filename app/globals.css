@@ -851,6 +851,10 @@ p {
     transform: scale(0.4);
   }
 }
+/* Hit before the page was ready: it takes off in a moment. */
+[data-ball-hit] .hero-ball-spot {
+  scale: 0.9;
+}
 /* Once hit, the ball in flight is a copy above the page. */
 .hero-ball.is-hit .hero-ball-spot {
   visibility: hidden;

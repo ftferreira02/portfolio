@@ -263,3 +263,27 @@ test("coming back to the home page through a link starts at its top", async ({ p
   await page.waitForTimeout(700); // a smooth scroll would have moved by now
   expect(await page.evaluate(() => scrollY)).toBe(0);
 });
+
+test.describe("hitting the ball before the page is ready", () => {
+  // Holds back every script, so React isn't running when the ball is hit.
+  async function hitEarly(page: Page, holdFor: number) {
+    await page.route(/\/_next\/static\/.*\.js/, async (route) => {
+      await new Promise((resolve) => setTimeout(resolve, holdFor));
+      await route.continue().catch(() => {});
+    });
+    await page.goto("/", { waitUntil: "commit" });
+    await page.locator("a.hero-ball").click({ noWaitAfter: true });
+    expect(await page.evaluate(() => window.heroBallReady)).toBeUndefined();
+  }
+
+  test("still plays the ball's flight", async ({ page }) => {
+    await hitEarly(page, 700);
+    await expect(page.locator(".flight-sky")).toBeVisible();
+    await expect(page).toHaveURL("/padel?serve=1", { timeout: 20000 });
+  });
+
+  test("opens the match anyway when the page takes too long", async ({ page }) => {
+    await hitEarly(page, 4000);
+    await expect(page).toHaveURL("/padel?serve=1", { timeout: 10000 });
+  });
+});

@@ -46,11 +46,16 @@ export const viewport: Viewport = {
 // Applies a saved theme choice before first paint, so dark mode never flashes white.
 const themeScript = `try{var t=localStorage.getItem("theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}`;
 
+// A hit on the home page's ball before React is ready would open the match without the ball's flight.
+// Keep it for HeroBall to play, or follow the link as usual if React takes too long.
+const earlyHitScript = `addEventListener("click",function(e){if(window.heroBallReady||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||matchMedia("(prefers-reduced-motion: reduce)").matches)return;var a=e.target.closest&&e.target.closest("a.hero-ball");if(!a)return;e.preventDefault();if(window.heroBallHit)return;document.documentElement.dataset.ballHit="";window.heroBallHit=setTimeout(function(){location.href=a.href},1500)},true)`;
+
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${dmSans.variable} ${fraunces.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script dangerouslySetInnerHTML={{ __html: earlyHitScript }} />
       </head>
       {/* Browser extensions (e.g. ColorZilla) add attributes to <body> before React loads; ignore those. */}
       <body className="min-h-dvh" suppressHydrationWarning>

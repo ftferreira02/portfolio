@@ -6,20 +6,40 @@ import { useEffect, useRef, useState } from "react";
 import { launch } from "@/lib/padel/flight";
 import { preloadMatch } from "@/lib/padel/load";
 
+declare global {
+  interface Window {
+    /** Set once the ball can be hit; until then a script in the root layout keeps early hits. */
+    heroBallReady?: boolean;
+    /** The timer of a hit that came too early. */
+    heroBallHit?: number;
+  }
+}
+
 /**
  * The way into the padel match: a ball that has bounced onto the page. Hitting it sends the
  * view up after it and down onto the court (lib/padel/flight), where the first serve is played.
  */
 export function HeroBall() {
   const router = useRouter();
+  const link = useRef<HTMLAnchorElement>(null);
   const ball = useRef<SVGSVGElement>(null);
   const [hit, setHit] = useState(false);
 
   // Next can keep this page in the document, hidden, after leaving it: put the ball back for the return.
   useEffect(() => () => setHit(false), []);
 
+  useEffect(() => {
+    window.heroBallReady = true;
+    if (!window.heroBallHit) return;
+    clearTimeout(window.heroBallHit);
+    delete window.heroBallHit;
+    delete document.documentElement.dataset.ballHit;
+    link.current?.click();
+  }, []);
+
   return (
     <Link
+      ref={link}
       href="/padel?serve=1"
       className={`hero-ball${hit ? " is-hit" : ""}`}
       onPointerEnter={preloadMatch}
