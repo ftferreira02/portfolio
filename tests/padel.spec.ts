@@ -41,10 +41,13 @@ test("every caption is reachable with reduced motion, followed by contact and re
   await expect(match.getByRole("link", { name: "Email me", exact: true })).toHaveAttribute("href", /^mailto:/);
   await advanceMatch(page);
   await expect(match).toHaveAttribute("data-tie-break", "true");
+  const bonusCaptions = new Set([await match.locator('[data-match="card"] h2').textContent()]);
   for (let beat = 17; beat <= 25; beat++) {
     await advanceMatch(page);
     await expect(match).toHaveAttribute("data-beat", String(beat));
+    bonusCaptions.add(await match.locator('[data-match="card"] h2').textContent());
   }
+  expect(bonusCaptions.size).toBe(10); // nine shots, each with its own caption, and the closing card
   await expect(match.locator('[data-match="card"] h2')).toHaveText("Thanks for playing");
   await expect(match.locator('[data-match="ptsA"]')).toHaveText("5");
   await match.getByRole("button", { name: "Play again" }).click();

@@ -15,7 +15,6 @@ const projectLink = (slug: string, title: string) => [{ href: `/projects/${slug}
 
 // These keys join the biography to the choreography. Changing copy never changes a rally.
 export const matchStory = {
-  bonus: { title: "Secret tie-break unlocked", body: "Four wins together earned us an encore!" },
   hello: { title: site.headline, body: `${site.role} in ${site.location}. This is my portfolio as a padel game: play as my partner, choose the shots and see the highlights.` },
   approach: { title: site.tagline, body: "I work across the stack when a product needs it, from the database to machine learning features." },
   tools: { title: "My day to day", body: `${site.dayToDay.join(", ")}.` },
@@ -34,5 +33,17 @@ export const matchStory = {
   contact: { title: "Let's talk", body: "Have a role or a project in mind? I'd like to hear about it.", links: [{ href: `mailto:${site.email}`, label: "Email me" }, { href: site.github, label: "GitHub" }, { href: site.linkedin, label: "LinkedIn" }, { href: site.cv, label: "Download CV" }] },
 } satisfies Record<string, MatchCopy>;
 
+// The bonus point tells its own rally, one caption per shot of `tieBreak`.
+export const bonusStory: MatchCopy[] = [
+  { title: "Secret tie-break unlocked", body: "Four wins together earned us an encore!" },
+  { title: "One last rally", body: "No more CV in this one. Just padel." },
+  { title: "You're at the net", body: "Keep them deep, partner." },
+  { title: "Over our heads", body: "I'll run back and take it off the glass." },
+  { title: "Buying time", body: "A high ball, so we can get back into position." },
+  { title: "Here comes the smash", body: "In padel, a ball can bounce out of the court and the rally still goes on." },
+  { title: "Through the door", body: "So I run outside and play it from there." },
+  { title: "Still alive", body: "They only just reach it. Get ready for a short one." },
+  { title: "Finish it, partner", body: "The last shot of the match is yours." },
+];
 
 export const crowdSigns = [memoria.title, edufiable.title, quests.title, matchStory.kitswipe.title];

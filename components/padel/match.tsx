@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { matchStory, crowdSigns } from "@/content/padel";
+import { bonusStory, matchStory, crowdSigns } from "@/content/padel";
 import { site } from "@/content/site";
 import { land, landed, pageDrop } from "@/lib/padel/flight";
 import { takeMatch } from "@/lib/padel/load";
@@ -25,6 +25,7 @@ export function PadelMatch() {
           email: site.email,
           cv: site.cv,
           projectNames: crowdSigns,
+          bonus: bonusStory,
           // Arriving by hitting the ball on the home page plays the first serve.
           autoServe: new URLSearchParams(window.location.search).has("serve"),
           // Any other arrival (Back from a project page, the header switch) picks up the rally where it stopped.
