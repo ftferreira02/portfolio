@@ -1,10 +1,11 @@
 import { expect, test, type Page } from "@playwright/test";
+import { chooseWinner } from "./padel-helpers";
 
 const matchSelector = ".padel-match";
 
 async function advanceMatch(page: Page) {
   const choices = page.locator('[data-match="choice"]');
-  if (await choices.isVisible()) await choices.locator("[data-shot]").first().click();
+  if (await choices.isVisible()) await chooseWinner(page);
   else await page.locator('[data-match="next"]').click();
 }
 

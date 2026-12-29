@@ -1,4 +1,5 @@
 import { expect, test } from '@playwright/test';
+import { chooseWinner } from './padel-helpers';
 
 test('partner bonus unlock, rewind removal and replay', async ({page}) => {
   test.setTimeout(90000);
@@ -10,7 +11,7 @@ test('partner bonus unlock, rewind removal and replay', async ({page}) => {
   for (let beat = 0; beat < 16; beat++) {
     await expect(match).toHaveAttribute('data-beat', String(beat));
     const choice = page.locator('dialog[open] [data-shot]');
-    if (await choice.count()) await choice.first().click();
+    if (await choice.count()) await chooseWinner(page);
     else await page.locator('[data-match="next"]').click();
   }
   await expect(match).toHaveAttribute('data-tie-break', 'true');
@@ -59,7 +60,7 @@ test('bonus ends with numeric score and partner result', async ({page}) => {
     await expect(match).toHaveAttribute('data-beat',String(beat));
     if (beat === 24) await expect(page.locator('dialog[open]')).toContainText('The crowd is on its feet');
     const choices = page.locator('dialog[open] [data-shot]');
-    if (await choices.count()) await choices.first().click();
+    if (await choices.count()) await chooseWinner(page);
     else await page.locator('[data-match=next]').click();
   }
   await expect(match.locator('[data-match=ptsA]')).toHaveText('5');
@@ -76,7 +77,7 @@ test('losing the tie-break finish keeps the bonus and scores it to the opponents
   for (let beat = 0; beat < 24; beat++) {
     await expect(match).toHaveAttribute('data-beat', String(beat));
     const choices = page.locator('dialog[open] [data-shot]');
-    if (await choices.count()) await choices.first().click();
+    if (await choices.count()) await chooseWinner(page);
     else await page.locator('[data-match=next]').click();
   }
   await expect(match).toHaveAttribute('data-beat', '24');

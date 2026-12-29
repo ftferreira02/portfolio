@@ -73,7 +73,7 @@ export function PadelMatch() {
       </div>
       <dialog className="shot-choice" data-match="choice" tabIndex={-1} hidden aria-labelledby="padel-choice-title" aria-describedby="padel-choice-situation">
         <button type="button" className="choice-close" data-match="choice-close">Back to match</button>
-        <p className="choice-tag" aria-hidden="true">Pick a shot</p>
+        <p className="choice-tag" data-match="choice-tag">Pick a shot</p>
         <h2 id="padel-choice-title" data-match="choice-title" aria-live="polite" />
         <p id="padel-choice-situation" data-match="choice-situation" />
         <div className="choice-options" data-match="choice-options" />
