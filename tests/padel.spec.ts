@@ -400,16 +400,6 @@ test("pressing on during the last shot can't wipe the ending", async ({ page }) 
   await expect(match.getByRole("link", { name: "Email me", exact: true })).toBeVisible();
 });
 
-test("the stadium screen shows the project while its caption is up", async ({ page }) => {
-  await page.emulateMedia({ reducedMotion: "reduce" });
-  await resumeAt(page, 8, { 2: "volley", 7: "bajada" });
-  const match = page.locator(matchSelector);
-  await expect(match).toHaveAttribute("data-screen", "memoria", { timeout: 15000 });
-  await match.locator('[data-match="next"]').click();
-  await expect(match).toHaveAttribute("data-beat", "9");
-  await expect(match).toHaveAttribute("data-screen", "");
-});
-
 test("the flight from the ball ends on the court, and Back works while in the air", async ({ page }) => {
   test.setTimeout(75000);
   await page.emulateMedia({ reducedMotion: "no-preference" });

@@ -6,8 +6,6 @@ export type MatchCopy = {
   title: string;
   body: string;
   links?: { href: string; label: string }[];
-  /** A picture of the real thing for the stadium screen. `crop` is x, y, width and height as shares of the picture, about 16:9. */
-  screen?: { src: string; crop: [number, number, number, number] };
 };
 
 const memoria = getProject("memoria");
@@ -25,10 +23,10 @@ export const matchStory = {
   firstJob: { title: "First job", body: `${jobs[1].role} at ${jobs[1].org}, ${jobs[1].period}. ${jobs[1].note}.` },
   aveiro: { title: "Over to the mainland", body: `${education[0].degree}, ${education[0].school}, ${education[0].period}.` },
   research: { title: "Research in Aveiro", body: `${jobs[0].role} at ${jobs[0].org}, ${jobs[0].period}.`, links: projectLink(edufiable.slug, edufiable.title) },
-  memoria: { title: memoria.title, body: "My master's thesis, graded 19/20: a personal photo app that finds a moment from a description.", links: projectLink(memoria.slug, memoria.title), screen: { src: "/images/memoria/memoria-search-history.webp", crop: [0.25, 0.185, 0.6875, 0.5125] } },
+  memoria: { title: memoria.title, body: "My master's thesis, graded 19/20: a personal photo app that finds a moment from a description.", links: projectLink(memoria.slug, memoria.title) },
   results: { title: "And it works", body: `${memoria.stats[2].value} people searched their own photo libraries: ${memoria.stats[0].value} study tasks completed within 3 minutes, and a mean usability (SUS) score of ${memoria.stats[1].value} out of 100.`, links: [{ href: "/projects/memoria#results", label: "Read the study results" }] },
   edufiable: { title: edufiable.title, body: "University diplomas as verifiable credentials. I built the checks that catch bad records before a diploma is issued, and connected the flow students use to claim it.", links: projectLink(edufiable.slug, edufiable.title) },
-  quests: { title: quests.title, body: "A rewards platform for the students' association. I built the calendar, QR check-in, first leaderboard and points history.", links: projectLink(quests.slug, quests.title), screen: { src: "/images/quests/calendar.webp", crop: [0, 0.05, 1, 0.66] } },
+  quests: { title: quests.title, body: "A rewards platform for the students' association. I built the calendar, QR check-in, first leaderboard and points history.", links: projectLink(quests.slug, quests.title) },
   kitswipe: { title: "KitSwipe", body: "A side project in progress: a swipe feed for football shirts that learns your taste." },
   now: { title: "Right now", body: `${site.intro} ${site.availability}.` },
   offCourt: { title: "A different kind of portfolio", body: "A little padel, a few projects, and the route from Madeira to Aveiro." },
