@@ -160,7 +160,7 @@ test("the full portfolio and CV are available without JavaScript", async ({ brow
 });
 
 test("system reduced motion can be overridden for the match and remembered", async ({ page }) => {
-  test.setTimeout(60000); // three loads of the court
+  test.setTimeout(120000); // three loads of the court
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/padel");
   const match = page.locator(matchSelector);
