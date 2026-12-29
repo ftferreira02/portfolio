@@ -38,7 +38,6 @@ test("every caption is reachable with reduced motion, followed by contact and re
     await expect(match).toHaveAttribute("data-beat", String(beat));
     await expect(match.locator('[data-match="card"] h2')).toBeVisible();
   }
-  await expect(match.getByRole("link", { name: "Email me", exact: true })).toHaveAttribute("href", /^mailto:/);
   await advanceMatch(page);
   await expect(match).toHaveAttribute("data-tie-break", "true");
   const bonusCaptions = new Set([await match.locator('[data-match="card"] h2').textContent()]);
@@ -48,7 +47,9 @@ test("every caption is reachable with reduced motion, followed by contact and re
     bonusCaptions.add(await match.locator('[data-match="card"] h2').textContent());
   }
   expect(bonusCaptions.size).toBe(10); // nine shots, each with its own caption, and the closing card
-  await expect(match.locator('[data-match="card"] h2')).toHaveText("Thanks for playing");
+  await expect(match.locator('[data-match="card"] h2')).toHaveText("Let's talk");
+  for (const name of ["Email me", "GitHub", "LinkedIn", "Download CV", "Read the full version"])
+    await expect(match.getByRole("link", { name, exact: true })).toBeVisible();
   await expect(match.locator('[data-match="ptsA"]')).toHaveText("5");
   await match.getByRole("button", { name: "Play again" }).click();
   await expect(match).toHaveAttribute("data-beat", "0");

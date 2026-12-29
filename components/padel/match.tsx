@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { bonusStory, matchStory, crowdSigns } from "@/content/padel";
-import { site } from "@/content/site";
 import { land, landed, pageDrop, startAtTop } from "@/lib/padel/flight";
 import { takeMatch } from "@/lib/padel/load";
 import { NavDisclosure } from "@/components/nav-disclosure";
@@ -23,8 +22,6 @@ export function PadelMatch() {
         await document.fonts.ready;
         if (cancelled || !element) return;
         dispose = mountMatch(element, matchStory, {
-          email: site.email,
-          cv: site.cv,
           projectNames: crowdSigns,
           bonus: bonusStory,
           // Arriving by hitting the ball on the home page plays the first serve.

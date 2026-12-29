@@ -23,7 +23,7 @@ test('partner bonus unlock, rewind removal and replay', async ({page}) => {
   await page.locator('[data-shot="vibora"]').click();
   await expect(match).toHaveAttribute('data-tie-break', 'false');
   await expect(match.locator('.progress i:not([hidden])')).toHaveCount(4);
-  await expect(match.locator('.l3 h2')).toHaveText('Thanks for playing');
+  await expect(match.locator('.l3 h2')).toHaveText("Let's talk");
   await expect(match.locator('[data-match="ptsA"]')).toHaveText('3');
   await expect(match.locator('[data-match="ptsB"]')).toHaveText('1');
   await expect(match.locator('[data-match=card]')).toContainText('We won 3–1.');

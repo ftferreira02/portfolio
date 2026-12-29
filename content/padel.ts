@@ -29,7 +29,9 @@ export const matchStory = {
   quests: { title: quests.title, body: "A rewards platform for the students' association. I built the calendar, QR check-in, first leaderboard and points history.", links: projectLink(quests.slug, quests.title) },
   kitswipe: { title: "KitSwipe", body: "A side project in progress: a swipe feed for football shirts that learns your taste." },
   now: { title: "Right now", body: `${site.intro} ${site.availability}.` },
-  offCourt: { title: "A different kind of portfolio", body: "A little padel, a few projects, and the route from Madeira to Aveiro. One last shot?" },
+  offCourt: { title: "A different kind of portfolio", body: "A little padel, a few projects, and the route from Madeira to Aveiro." },
+  matchPoint: { title: "One last shot", body: "You've seen my work and how I got here. This one is yours, partner." },
+  // Shown on the closing card, once there is nothing left to choose.
   contact: { title: "Let's talk", body: "Have a role or a project in mind? I'd like to hear about it.", links: [{ href: `mailto:${site.email}`, label: "Email me" }, { href: site.github, label: "GitHub" }, { href: site.linkedin, label: "LinkedIn" }, { href: site.cv, label: "Download CV" }] },
 } satisfies Record<string, MatchCopy>;
 
