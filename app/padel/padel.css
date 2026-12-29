@@ -329,6 +329,11 @@ body:has(> header[data-version="match"]) > footer { display: none; }
 /* Landscape phones: the caption keeps to the right, clear of the score. */
 @media (max-height: 420px) and (min-width: 601px) {
   .padel-page .l3, .padel-page .l3.end { left: auto; right: 8px; width: min(400px, 52%); }
+  /* No height for everything here: the title and the ways to get in touch matter most, and the score shows the result. */
+  .padel-page .l3.end { width: min(400px, 60%); }
+  .padel-page .l3.end :is(.l3-tag, p) { display: none; }
+  .padel-page .l3.end .closing-links { gap: 0 14px; margin-top: 2px; }
+  .padel-page .l3.end .closing-links a:is(:nth-child(1), :nth-child(4)) { min-height: 40px; padding: 0 16px; }
   .padel-page .live { display: none; }
 }
 /* Very short, narrow screens, which is mostly 300-400% zoom: the page scrolls instead of cutting the caption off. */
