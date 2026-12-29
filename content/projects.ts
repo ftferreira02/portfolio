@@ -19,7 +19,7 @@ export const projects: Project[] = [
   {
     slug: "memoria",
     title: "MEMORIA",
-    context: "Master's thesis · ACM LSC'26 system paper",
+    context: "Master's thesis, graded 19/20 · ACM LSC'26 system paper",
     period: "2025 – 2026",
     summary:
       "I turned a Lifelog Search Challenge system into a photo app for everyday use. Uploaded photos are grouped into Days and Trips, and you can find a moment by describing it: a local language model turns the sentence into filters you can see and edit.",
