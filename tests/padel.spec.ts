@@ -9,7 +9,17 @@ async function advanceMatch(page: Page) {
   else await page.locator('[data-match="next"]').click();
 }
 
+/** Opens the match at a shot, as coming back from a project page does. */
+async function resumeAt(page: Page, at: number, choices: Record<number, string>) {
+  await page.goto("/projects/quests");
+  await page.evaluate((saved) => sessionStorage.setItem("padel:resume", JSON.stringify(saved)), { at, point: 1, finished: false, choices: Object.entries(choices).map(([shot, id]) => [Number(shot), id]) });
+  await page.goto("/padel");
+  await expect(page.locator(matchSelector)).toHaveAttribute("data-ready", "true", { timeout: 20000 });
+  await expect(page.locator(matchSelector)).toHaveAttribute("data-beat", String(at));
+}
+
 test("the padel route plays a shot, pauses for reading, and supports keyboard back", async ({ page }) => {
+  test.setTimeout(90000); // the software renderer draws about three frames a second
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
   await page.goto("/padel");
@@ -18,17 +28,18 @@ test("the padel route plays a shot, pauses for reading, and supports keyboard ba
   await expect(page.locator("h1")).toHaveText("The Portfolio Open");
   await expect(match.getByRole("button", { name: "Sound off" })).toHaveAttribute("aria-pressed", "false");
   await match.getByRole("button", { name: "Serve", exact: true }).click();
-  await expect(match).toHaveAttribute("data-beat", "1", { timeout: 10000 });
-  await expect(match.locator('[data-match="card"]')).toHaveCSS("opacity", "1", { timeout: 10000 });
+  await expect(match).toHaveAttribute("data-beat", "1", { timeout: 30000 });
+  await expect(match.locator('[data-match="card"]')).toHaveCSS("opacity", "1", { timeout: 30000 });
   await expect(match.locator('[data-match="card"] h2')).toHaveText(/Frontend developer building web interfaces/);
   await match.focus();
   await page.keyboard.press("ArrowLeft");
-  await expect(match).toHaveAttribute("data-beat", "0", { timeout: 10000 });
-  await expect(match.getByRole("button", { name: "Back", exact: true })).toBeDisabled({ timeout: 10000 });
+  await expect(match).toHaveAttribute("data-beat", "0", { timeout: 30000 });
+  await expect(match.getByRole("button", { name: "Back", exact: true })).toBeDisabled({ timeout: 30000 });
   expect(errors).toEqual([]);
 });
 
 test("every caption is reachable with reduced motion, followed by contact and replay", async ({ page }) => {
+  test.setTimeout(90000); // the software renderer draws about three frames a second
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/padel");
   const match = page.locator(matchSelector);
@@ -115,19 +126,19 @@ test("WebGL failure keeps the full portfolio and CV available", async ({ page })
 });
 
 test("autoplay can be paused, Next advances a shot, and sound can be toggled", async ({ page }) => {
-  test.setTimeout(90000); // plays shots in full motion, slow in a software-rendered test browser
+  test.setTimeout(150000); // plays shots in full motion, slow in a software-rendered test browser
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/padel");
   const match = page.locator(matchSelector);
   await expect(match).toHaveAttribute("data-ready", "true", { timeout: 20000 });
   await match.getByRole("button", { name: "Auto", exact: true }).click();
   await expect(match).toHaveAttribute("data-mode", "auto");
-  await expect(match).toHaveAttribute("data-beat", "1", { timeout: 15000 });
+  await expect(match).toHaveAttribute("data-beat", "1", { timeout: 40000 });
   await match.getByRole("button", { name: "Click", exact: true }).click();
   await expect(match).toHaveAttribute("data-mode", "click");
   await expect(match.locator('[data-match="card"]')).toHaveCSS("opacity", "1", { timeout: 10000 });
   await match.locator('[data-match="next"]').click();
-  await expect(match).toHaveAttribute("data-beat", "2", { timeout: 10000 });
+  await expect(match).toHaveAttribute("data-beat", "2", { timeout: 40000 });
   await match.getByRole("button", { name: "Back to match" }).click();
   await match.getByRole("button", { name: "Sound off", exact: true }).click();
   await expect(match.getByRole("button", { name: "Sound on", exact: true })).toHaveAttribute("aria-pressed", "true");
@@ -214,6 +225,7 @@ test("losing every choice still reveals every caption, contact, and a replay", a
 });
 
 test("a project link leaves the match and both ways back resume the same shot and choices", async ({ page }) => {
+  test.setTimeout(90000); // the software renderer draws about three frames a second
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/padel");
   const match = page.locator(matchSelector);
@@ -352,14 +364,50 @@ test("a choice can be dismissed to read the caption and reopened without scrolli
 });
 
 test("hitting the ball on the home page opens the match and plays the first serve", async ({ page }) => {
+  test.setTimeout(90000); // the software renderer draws about three frames a second
   await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
   await page.getByRole("link", { name: /^Hit the ball/ }).click();
   await expect(page).toHaveURL(/\/padel/, { timeout: 20000 }); // building the court without a graphics card can block the page for seconds
   const match = page.locator(matchSelector);
   await expect(match).toHaveAttribute("data-ready", "true", { timeout: 20000 });
-  await expect(match).toHaveAttribute("data-beat", "1", { timeout: 15000 });
+  await expect(match).toHaveAttribute("data-beat", "1", { timeout: 40000 });
   await expect(page.getByRole("contentinfo")).toBeHidden();
+  // The serve was asked for once: a reload keeps the rally instead of starting it again.
+  expect(new URL(page.url()).search).toBe("");
+  await expect(match.locator('[data-match="card"]')).toHaveCSS("opacity", "1", { timeout: 10000 });
+  await page.reload();
+  await expect(match).toHaveAttribute("data-ready", "true", { timeout: 20000 });
+  await expect(match).toHaveAttribute("data-beat", "1");
+  // The keys work without clicking the match first.
+  await page.keyboard.press("ArrowRight");
+  await expect(match).toHaveAttribute("data-beat", "2", { timeout: 40000 });
+});
+
+test("pressing on during the last shot can't wipe the ending", async ({ page }) => {
+  test.setTimeout(90000);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await resumeAt(page, 15, { 2: "drive", 7: "smash", 12: "smash" });
+  const match = page.locator(matchSelector);
+  await match.locator('[data-shot="vibora"]').click();
+  while ((await match.getAttribute("data-ceremony")) !== "complete") {
+    await page.keyboard.press("ArrowRight");
+    await page.waitForTimeout(150);
+    expect(Number(await match.getAttribute("data-beat"))).toBeGreaterThanOrEqual(15);
+  }
+  await expect(match).toHaveAttribute("data-beat", "16");
+  await expect(match.locator('[data-match="card"]')).toContainText("We lost 0–4.");
+  await expect(match.getByRole("link", { name: "Email me", exact: true })).toBeVisible();
+});
+
+test("the stadium screen shows the project while its caption is up", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await resumeAt(page, 8, { 2: "volley", 7: "bajada" });
+  const match = page.locator(matchSelector);
+  await expect(match).toHaveAttribute("data-screen", "memoria", { timeout: 15000 });
+  await match.locator('[data-match="next"]').click();
+  await expect(match).toHaveAttribute("data-beat", "9");
+  await expect(match).toHaveAttribute("data-screen", "");
 });
 
 test("the flight from the ball ends on the court, and Back works while in the air", async ({ page }) => {
@@ -396,7 +444,7 @@ test("the ball comes down into his hand with the court, even when the match load
     const seen = { ball: 0, scroll: 0, gap: 0 };
     Object.assign(window, { seen });
     const look = () => {
-      const ball = document.querySelector(".flight-ball"), court = document.querySelector(".padel-match");
+      const ball = document.querySelector(".flight-ball svg"), court = document.querySelector(".padel-match");
       if (ball && court) {
         const box = ball.getBoundingClientRect();
         seen.ball = box.top + box.height / 2;
