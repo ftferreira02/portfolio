@@ -871,14 +871,14 @@ p {
 }
 .flight-sky svg {
   position: absolute;
-  inset: auto 0 0;
-  width: 100%;
+  inset: auto -5% 0;
+  width: 110%;
   height: 24%;
 }
 .flight-sky path {
   fill: var(--hill-far);
 }
-.flight-sky path + path {
+.flight-sky svg + svg path {
   fill: var(--hill-near);
 }
 /* Only a slow download gets words. */
@@ -904,7 +904,7 @@ p {
   left: 0;
   pointer-events: none;
 }
-.flight-ball > div {
+.flight-ball > div > div {
   animation: flight-spin 0.9s linear infinite;
 }
 .flight-ball svg {

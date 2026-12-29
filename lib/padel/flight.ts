@@ -29,15 +29,18 @@ export function launch(ball: SVGSVGElement, open: () => void) {
   const sky = document.createElement("div");
   sky.className = "flight-sky";
   sky.setAttribute("aria-hidden", "true");
-  sky.innerHTML = '<svg viewBox="0 0 1200 220" preserveAspectRatio="none"><path d="M0 130 170 60 300 110 470 20 640 120 800 70 960 125 1090 55 1200 105V220H0Z"/><path d="M0 175 140 125 330 180 520 110 700 178 900 130 1040 175 1200 140V220H0Z"/></svg><p>Getting the court ready…</p>';
+  // One picture per row of hills, so each can drift at its own speed without the page's help.
+  sky.innerHTML = '<svg viewBox="0 0 1200 220" preserveAspectRatio="none"><path d="M0 130 170 60 300 110 470 20 640 120 800 70 960 125 1090 55 1200 105V220H0Z"/></svg><svg viewBox="0 0 1200 220" preserveAspectRatio="none"><path d="M0 175 140 125 330 180 520 110 700 178 900 130 1040 175 1200 140V220H0Z"/></svg><p>Getting the court ready…</p>';
   const flyer = document.createElement("div");
   flyer.className = "flight-ball";
   flyer.setAttribute("aria-hidden", "true");
   flyer.style.width = flyer.style.height = `${full}px`;
+  const float = document.createElement("div");
   const spin = document.createElement("div");
   // Its own clip id: the original's stops working once that page is hidden.
   spin.innerHTML = ball.outerHTML.replaceAll("hero-ball-clip", "flight-ball-clip");
-  flyer.append(spin);
+  float.append(spin);
+  flyer.append(float);
   document.body.append(sky, flyer);
   document.documentElement.classList.add("ball-flying");
 
@@ -77,6 +80,12 @@ export function launch(ball: SVGSVGElement, open: () => void) {
     { transform: at(apex, full, 0) },
   ], { duration: UP_MS, easing: "cubic-bezier(0.3, 0, 0.2, 1)" });
   void rise.finished.then(() => { if (!over) open(); }, () => {});
+  // While it waits up there the ball floats and the hills slide past, so a slow download never looks stuck.
+  const [far, near] = sky.querySelectorAll("svg");
+  const drift = { delay: UP_MS, duration: 1500, easing: "ease-in-out", direction: "alternate" as const, iterations: Infinity };
+  const floating = move(float, [{ transform: "none" }, { transform: `translateY(${full * 0.22}px)` }], drift);
+  move(far, [{ transform: "none" }, { transform: "translateX(-1.5%)" }], { ...drift, duration: 9000 });
+  move(near, [{ transform: "none" }, { transform: "translateX(-4%)" }], { ...drift, duration: 9000 });
 
   function land(spot: Spot | null) {
     if (over || landing) return;
@@ -85,6 +94,10 @@ export function launch(ball: SVGSVGElement, open: () => void) {
     requestAnimationFrame(() => requestAnimationFrame(() => {
       if (over) return;
       sky.classList.add("is-leaving");
+      // Back to the middle of its float early in the fall, so it still lands exactly in his hand.
+      const afloat = getComputedStyle(float).transform;
+      floating.cancel();
+      move(float, [{ transform: afloat }, { transform: "none" }], { duration: DOWN_MS * 0.6, easing: "ease-out" });
       const down = { duration: DOWN_MS, easing: CAMERA_DOWN };
       camera(page(), "100vh", "0", down);
       const fall = camera([sky], "0", "-100%", down)[0];
