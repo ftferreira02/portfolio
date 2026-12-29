@@ -101,3 +101,14 @@ test('the off-court recovery leaves and re-enters through the door beside the ne
   const door = ([x]) => x > 9.05 && x < 9.65; // the door on the near side of the net (8.75 to 10), with room for the player
   for (const beat of tieBreak.filter((beat) => beat.run)) for (const route of Object.values(beat.run)) assert(route.every(door));
 });
+
+test('a pair moves together: up to the net behind a lob, back when one goes over them', () => {
+  const lobbed = [...choreography, ...tieBreak].filter((beat) => beat.stand?.B1 && beat.stand?.B2);
+  assert(lobbed.length >= 3);
+  for (const { stand, shot } of lobbed) assert(Math.abs(stand.B1[0] - stand.B2[0]) <= 1, `${shot}: opponents level with each other`);
+  for (const beat of [...choreography, ...tieBreak]) for (const [name, [x, y]] of Object.entries(beat.stand ?? {})) {
+    assert(name[0] === 'A' ? x < 9.5 : x > 10.5, `${beat.shot}: ${name} on their own side of the net`);
+    assert(y > 0.5 && y < 9.5, `${beat.shot}: ${name} inside the court`);
+    if (beat.who[0] === name[0] && beat.who !== name) assert(Math.hypot(x - beat.at[0], y - beat.at[1]) > 1.2, `${beat.shot}: ${name} leaves the hitter room`);
+  }
+});
