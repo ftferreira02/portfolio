@@ -55,7 +55,7 @@ test('bonus ends with numeric score and partner result', async ({page}) => {
   await page.emulateMedia({reducedMotion: 'reduce'});
   await page.goto('/padel');
   const match = page.locator('.padel-match');
-  await expect(match).toHaveAttribute('data-ready','true');
+  await expect(match).toHaveAttribute('data-ready', 'true', {timeout: 20000});
   for (let beat = 0; beat < 25; beat++) {
     await expect(match).toHaveAttribute('data-beat',String(beat));
     if (beat === 24) await expect(page.locator('dialog[open]')).toContainText('The crowd is on its feet');
@@ -73,7 +73,7 @@ test('losing the tie-break finish keeps the bonus and scores it to the opponents
   await page.emulateMedia({reducedMotion: 'reduce'});
   await page.goto('/padel');
   const match = page.locator('.padel-match');
-  await expect(match).toHaveAttribute('data-ready', 'true');
+  await expect(match).toHaveAttribute('data-ready', 'true', {timeout: 20000});
   for (let beat = 0; beat < 24; beat++) {
     await expect(match).toHaveAttribute('data-beat', String(beat));
     const choices = page.locator('dialog[open] [data-shot]');

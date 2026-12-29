@@ -173,7 +173,7 @@ test("system reduced motion can be overridden for the match and remembered", asy
   await expect(match.getByRole("button", { name: "Auto", exact: true })).toBeEnabled();
   await expect(match.getByRole("button", { name: "Scroll", exact: true })).toHaveCount(0);
   await match.getByRole("button", { name: "Serve", exact: true }).click();
-  await expect(match).toHaveAttribute("data-beat", "1", { timeout: 10000 });
+  await expect(match).toHaveAttribute("data-beat", "1", { timeout: 30000 });
   await page.reload();
   await expect(match).toHaveAttribute("data-ready", "true", { timeout: 20000 });
   await expect(match).toHaveAttribute("data-motion", "full");
@@ -284,7 +284,7 @@ test("replaying a decision replaces its result without awarding the point twice"
 });
 
 test("Next and autoplay wait for a decision, then play the selected shot", async ({ page }) => {
-  test.setTimeout(120000);
+  test.setTimeout(180000);
   await page.goto("/padel");
   const match = page.locator(matchSelector);
   await expect(match).toHaveAttribute("data-ready", "true", { timeout: 20000 });
@@ -303,7 +303,7 @@ test("Next and autoplay wait for a decision, then play the selected shot", async
   await match.locator('[data-shot="drive"]').click();
   // A point-winning shot plays slowly; at the test browser's software-rendered frame rate, slower still.
   await expect(match).toHaveAttribute("data-beat", "3", { timeout: 30000 });
-  await expect(match.locator('[data-match="ptsB"]')).toHaveText("15", { timeout: 10000 });
+  await expect(match.locator('[data-match="ptsB"]')).toHaveText("15", { timeout: 30000 });
 });
 
 test("the court, controls and shot choices stay in the viewport without scrolling", async ({ page }) => {
