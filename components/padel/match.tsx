@@ -69,7 +69,9 @@ export function PadelMatch() {
         <div className="live" aria-hidden="true"><span>On court</span><b>FF Sports</b></div>
         <div className="wipe" data-match="callout" aria-hidden="true" />
         <div className="speed" data-match="speed" aria-hidden="true"><span data-match="speedL">Smash</span><b data-match="speedV">0</b></div>
-        <div className="l3" data-match="card" aria-live="polite" aria-atomic="true" />
+        <div className="l3" data-match="card" />
+        {/* The caption is hidden while it changes, which some screen readers never announce, so its words are also said here. */}
+        <p className="sr-only" data-match="caption-status" role="status" />
       </div>
       <dialog className="shot-choice" data-match="choice" tabIndex={-1} hidden aria-labelledby="padel-choice-title" aria-describedby="padel-choice-situation">
         <button type="button" className="choice-close" data-match="choice-close">Back to match</button>

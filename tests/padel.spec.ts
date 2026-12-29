@@ -35,6 +35,7 @@ test("the padel route plays a shot, pauses for reading, and supports keyboard ba
   await page.keyboard.press("ArrowLeft");
   await expect(match).toHaveAttribute("data-beat", "0", { timeout: 30000 });
   await expect(match.getByRole("button", { name: "Back", exact: true })).toBeDisabled({ timeout: 30000 });
+  await expect(match.locator('[data-match="caption-status"]')).toContainText("Hi, I'm Francisco");
   expect(errors).toEqual([]);
 });
 
@@ -271,6 +272,10 @@ test("replaying a decision replaces its result without awarding the point twice"
   await expect(match.locator('[data-match="ptsB"]')).toHaveText("15");
   await match.getByRole("button", { name: "Back", exact: true }).click();
   await expect(match).toHaveAttribute("data-beat", "2");
+  // Closing the cards doesn't settle for the old shot: the main button brings them back.
+  await page.getByRole("button", { name: "Back to match" }).click();
+  await match.getByRole("button", { name: "Choose your shot" }).click();
+  await expect(match.locator('[data-shot="drive"]')).toBeFocused();
   await match.locator('[data-shot="volley"]').click();
   await expect(match).toHaveAttribute("data-beat", "3");
   await expect(match.locator('[data-match="ptsA"]')).toHaveText("15");
