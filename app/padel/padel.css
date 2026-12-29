@@ -304,3 +304,41 @@ body:has(> header[data-version="match"]) > footer { display: none; }
   .padel-page .choice-options button, .padel-page .target { transition: none; }
 }
 .padel-page .padel-match[data-motion="reduced"] :is(.choice-options button, .target) { transition: none; }
+
+/* ---------- Closing card ----------
+   Email first, then the CV; the rest stay links. "Play again" steps back so it doesn't outshine them. */
+.padel-page .l3 .closing-links { align-items: center; gap: 8px 16px; margin-top: 12px; }
+.padel-page .l3 .closing-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.padel-page .l3 .closing-links a:is(:nth-child(1), :nth-child(4)) { order: -1; padding: 0 20px; border: 2px solid var(--team); border-radius: 999px; text-decoration: none; font-weight: 700; }
+.padel-page .l3 .closing-links a:nth-child(1) { order: -2; background: var(--team); color: var(--ink); }
+.padel-page .l3 .closing-links a:nth-child(1):hover { background: #ffe14a; }
+.padel-page .l3 .closing-links a:nth-child(4):hover { background: rgba(255, 214, 10, 0.14); }
+.padel-page [data-ceremony="complete"] .next { background: transparent; color: var(--team); box-shadow: inset 0 0 0 2px var(--team); }
+.padel-page [data-ceremony="complete"] .next:hover { background: rgba(255, 214, 10, 0.14); }
+
+@media (max-width: 600px) {
+  .padel-page .l3.right { right: auto; }
+  .padel-page .l3 .links { font-size: 14px; }
+  .padel-page .l3 .links:not(.closing-links) a { padding: 6px 0; }
+  .padel-page .l3 .closing-links { gap: 0 16px; margin-top: 8px; }
+}
+@media (max-width: 600px) and (min-height: 421px) {
+  .padel-page .commentary { display: flex; align-items: center; height: auto; min-height: 76px; padding: 12px; white-space: normal; background: none; font-size: 18px; line-height: 1.25; }
+  .padel-page .commentary::before, .padel-page .commentary[hidden] { display: none; }
+}
+/* Landscape phones: the caption keeps to the right, clear of the score. */
+@media (max-height: 420px) and (min-width: 601px) {
+  .padel-page .l3, .padel-page .l3.end { left: auto; right: 8px; width: min(400px, 52%); }
+  .padel-page .live { display: none; }
+}
+/* Very short, narrow screens, which is mostly 300-400% zoom: the page scrolls instead of cutting the caption off. */
+@media (max-width: 600px) and (max-height: 420px) {
+  .padel-page { height: auto; }
+  .padel-page .padel-match { height: auto; grid-template-rows: auto; }
+  .padel-page .view { grid-template-rows: 200px auto; overflow: visible; }
+}
+/* Colours chosen by the visitor's system: keep the chosen mode and the buttons recognisable without backgrounds. */
+@media (forced-colors: active) {
+  .padel-page :is(.next, .choice-options button, .choice-close) { border: 2px solid ButtonText; }
+  .padel-page .modes button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 6px; }
+}

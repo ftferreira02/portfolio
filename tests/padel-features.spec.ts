@@ -14,7 +14,7 @@ test('partner bonus unlock, rewind removal and replay', async ({page}) => {
     else await page.locator('[data-match="next"]').click();
   }
   await expect(match).toHaveAttribute('data-tie-break', 'true');
-  await expect(match.locator('.l3 h2')).toHaveText('Secret tie-break unlocked');
+  await expect(match.locator('.l3 h2')).toHaveText('Secret bonus point unlocked');
   await expect(match.locator('[data-match=ptsA]')).toHaveText('4');
   await expect(match.locator('[data-match=ptsB]')).toHaveText('0');
   await expect(match.locator('.progress i:not([hidden])')).toHaveCount(5);

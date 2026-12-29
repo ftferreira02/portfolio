@@ -37,7 +37,11 @@ export const matchStory = {
 
 // The bonus point tells its own rally, one caption per shot of `tieBreak`.
 export const bonusStory: MatchCopy[] = [
-  { title: "Secret tie-break unlocked", body: "Four wins together earned us an encore!" },
+  {
+    title: "Secret bonus point unlocked",
+    body: "Four wins together earned us an encore. In a hurry? Here's how to reach me.",
+    links: [{ href: `mailto:${site.email}`, label: "Email me" }, { href: site.cv, label: "Download CV" }],
+  },
   { title: "One last rally", body: "No more CV in this one. Just padel." },
   { title: "You're at the net", body: "Keep them deep, partner." },
   { title: "Over our heads", body: "I'll run back and take it off the glass." },
