@@ -21,13 +21,16 @@ export function PadelMatch() {
         const [{ mountMatch }, castModels] = await takeMatch();
         await document.fonts.ready;
         if (cancelled || !element) return;
+        // Arriving by hitting the ball on the home page plays the first serve. Any other arrival (Back from
+        // a project page, a reload, the header switch) picks up the rally where it stopped, so the address
+        // only asks for the serve once.
+        const serve = new URLSearchParams(window.location.search).has("serve");
+        if (serve) window.history.replaceState(null, "", "/padel");
         dispose = mountMatch(element, matchStory, {
           projectNames: crowdSigns,
           bonus: bonusStory,
-          // Arriving by hitting the ball on the home page plays the first serve.
-          autoServe: new URLSearchParams(window.location.search).has("serve"),
-          // Any other arrival (Back from a project page, the header switch) picks up the rally where it stopped.
-          resume: !new URLSearchParams(window.location.search).has("serve"),
+          autoServe: serve,
+          resume: !serve,
           serveAfter: landed(),
           cast: castModels,
           onCourt: (x, y, size) => {
@@ -68,7 +71,7 @@ export function PadelMatch() {
         <div className="speed" data-match="speed" aria-hidden="true"><span data-match="speedL">Smash</span><b data-match="speedV">0</b></div>
         <div className="l3" data-match="card" aria-live="polite" aria-atomic="true" />
       </div>
-      <dialog className="shot-choice" data-match="choice" hidden aria-labelledby="padel-choice-title" aria-describedby="padel-choice-situation">
+      <dialog className="shot-choice" data-match="choice" tabIndex={-1} hidden aria-labelledby="padel-choice-title" aria-describedby="padel-choice-situation">
         <button type="button" className="choice-close" data-match="choice-close">Back to match</button>
         <p className="choice-tag" aria-hidden="true">Pick a shot</p>
         <h2 id="padel-choice-title" data-match="choice-title" aria-live="polite" />

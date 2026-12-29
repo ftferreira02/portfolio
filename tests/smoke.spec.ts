@@ -279,11 +279,11 @@ test.describe("hitting the ball before the page is ready", () => {
   test("still plays the ball's flight", async ({ page }) => {
     await hitEarly(page, 700);
     await expect(page.locator(".flight-sky")).toBeVisible();
-    await expect(page).toHaveURL("/padel?serve=1", { timeout: 20000 });
+    await expect(page).toHaveURL(/\/padel/, { timeout: 20000 });
   });
 
   test("opens the match anyway when the page takes too long", async ({ page }) => {
     await hitEarly(page, 4000);
-    await expect(page).toHaveURL("/padel?serve=1", { timeout: 10000 });
+    await expect(page).toHaveURL(/\/padel/, { timeout: 10000 });
   });
 });

@@ -68,6 +68,9 @@
   .padel-page .next { min-height: 46px; min-width: 128px; padding: 0 24px; border: 0; border-radius: 999px; background: var(--team); color: var(--ink); font-weight: 800; font-size: 20px; transition: background-color 0.15s ease; }
   .padel-page .next:hover { background: #ffe14a; }
   .padel-page .next:active { transform: translateY(1px); }
+  /* The ball is on its way and there is nothing to press for. */
+  .padel-page .next[aria-disabled="true"] { background: var(--raised); color: var(--text-2); cursor: default; }
+  .padel-page .shot-choice:focus-visible { outline: none; }
   .padel-page .back, .padel-page .settings-summary { min-height: 44px; padding: 0 10px; border: 0; border-radius: 999px; background: transparent; color: var(--dim); font: 700 14px var(--cond); letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; transition: color 0.15s ease, background-color 0.15s ease; }
   .padel-page [data-match="sound"][aria-pressed="true"] { color: #fff; }
   .padel-page .back:hover:not(:disabled), .padel-page .settings-summary:hover, .padel-page .match-settings[open] .settings-summary { color: #fff; background: var(--raised); }
