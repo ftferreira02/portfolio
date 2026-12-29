@@ -50,7 +50,8 @@ export function HeroBall() {
         event.preventDefault();
         if (hit) return;
         setHit(true);
-        launch(ball.current, () => router.push("/padel?serve=1"));
+        // The match waits a screen below; Next would scroll down to it and spoil the landing.
+        launch(ball.current, () => router.push("/padel?serve=1", { scroll: false }));
       }}
     >
       <svg className="hero-ball-trail" viewBox="0 0 150 250" fill="none" aria-hidden="true">

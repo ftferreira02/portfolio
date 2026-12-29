@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { bonusStory, matchStory, crowdSigns } from "@/content/padel";
 import { site } from "@/content/site";
-import { land, landed, pageDrop } from "@/lib/padel/flight";
+import { land, landed, pageDrop, startAtTop } from "@/lib/padel/flight";
 import { takeMatch } from "@/lib/padel/load";
 import { NavDisclosure } from "@/components/nav-disclosure";
 
@@ -16,6 +16,7 @@ export function PadelMatch() {
     let cancelled = false;
     let dispose: (() => void) | undefined;
     const element = root.current;
+    startAtTop();
     async function start() {
       try {
         const [{ mountMatch }, castModels] = await takeMatch();

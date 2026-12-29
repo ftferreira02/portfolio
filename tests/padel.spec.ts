@@ -380,3 +380,40 @@ test("the flight from the ball ends on the court, and Back works while in the ai
   await expect(page.locator(".hero-ball-spot")).toBeVisible();
   await expect(page.locator(".hero-ball-spot")).toBeInViewport();
 });
+
+test("the ball comes down into his hand with the court, even when the match loads late", async ({ page }) => {
+  test.setTimeout(75000);
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  // The players arrive after the match page has opened, as on a slow connection.
+  await page.route("**/padel/cast/**", async (route) => {
+    await new Promise((resolve) => setTimeout(resolve, 2500));
+    await route.continue();
+  });
+  await page.goto("/");
+  await page.evaluate(() => {
+    const seen = { ball: 0, scroll: 0, gap: 0 };
+    Object.assign(window, { seen });
+    const look = () => {
+      const ball = document.querySelector(".flight-ball"), court = document.querySelector(".padel-match");
+      if (ball && court) {
+        const box = ball.getBoundingClientRect();
+        seen.ball = box.top + box.height / 2;
+        seen.scroll = Math.max(seen.scroll, scrollY);
+        // The court travels with the header, not already in place behind it.
+        const header = document.querySelector("header[data-version]")!.getBoundingClientRect();
+        seen.gap = Math.max(seen.gap, Math.abs(court.closest("main")!.getBoundingClientRect().top - header.bottom));
+      }
+      requestAnimationFrame(look);
+    };
+    look();
+  });
+  await page.getByRole("link", { name: /^Hit the ball/ }).click();
+  await expect(page.locator(matchSelector)).toHaveAttribute("data-ready", "true", { timeout: 30000 });
+  await expect(page.locator(".flight-ball")).toHaveCount(0, { timeout: 10000 });
+  const seen = await page.evaluate(() => (window as unknown as { seen: { ball: number; scroll: number; gap: number } }).seen);
+  const court = (await page.locator(`${matchSelector} canvas`).boundingBox())!;
+  expect(seen.scroll).toBe(0);
+  expect(seen.gap).toBeLessThan(3);
+  expect(seen.ball).toBeGreaterThan(court.y);
+  expect(seen.ball).toBeLessThan(court.y + court.height);
+});

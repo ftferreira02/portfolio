@@ -111,3 +111,5 @@ export const land = (spot: Spot | null) => current?.land(spot);
 export const landed = () => current?.landed ?? Promise.resolve();
 /** How far the page is held below its place while the ball is in the air. */
 export const pageDrop = () => (current ? innerHeight : 0);
+/** With the ball in the air, puts the new page at its top, out of sight behind the sky: the flight turns off Next's own scrolling. */
+export const startAtTop = () => { if (current) scrollTo({ top: 0, behavior: "instant" }); };
