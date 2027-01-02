@@ -88,3 +88,21 @@ test('losing the tie-break finish keeps the bonus and scores it to the opponents
   await page.locator('dialog[open] [data-shot="smash"]').click();
   await expect(match.locator('[data-match=card]')).toContainText('We won 5–0.');
 });
+
+test('shots aimed at the same corner keep their numbers apart', async ({page, isMobile}) => {
+  test.skip(isMobile, 'phones have no rings on the court');
+  test.setTimeout(90000);
+  await page.setViewportSize({width: 1440, height: 900});
+  await page.goto('/projects/quests');
+  await page.evaluate(() => sessionStorage.setItem('padel:resume', JSON.stringify({at: 12, point: 3, finished: false, choices: [[2, 'volley'], [7, 'bajada']]})));
+  await page.goto('/padel');
+  await expect(page.locator('.padel-match')).toHaveAttribute('data-ready', 'true', {timeout: 20000});
+  const rings = page.locator('[data-match=targets] [data-target]');
+  await expect(rings).toHaveCount(3, {timeout: 20000});
+  await expect(async () => {
+    const spots = await rings.evaluateAll((all) => all.map((ring) => { const m = new DOMMatrix(getComputedStyle(ring).transform); return [m.e, m.f]; }));
+    for (let i = 0; i < 3; i++) for (let j = 0; j < i; j++) {
+      expect(Math.abs(spots[i][0] - spots[j][0]) > 63 || Math.abs(spots[i][1] - spots[j][1]) >= 40, JSON.stringify(spots)).toBe(true);
+    }
+  }).toPass({timeout: 20000});
+});

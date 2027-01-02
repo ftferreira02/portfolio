@@ -942,3 +942,8 @@ html.ball-flying:has(header[data-version="match"]) {
     transition: none;
   }
 }
+
+/* High-contrast modes drop the pill behind the current page's link, so underline it instead. */
+@media (forced-colors: active) {
+  header a[aria-current] { text-decoration: underline; text-underline-offset: 6px; }
+}
