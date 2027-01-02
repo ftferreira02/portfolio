@@ -112,3 +112,16 @@ test('a pair moves together: up to the net behind a lob, back when one goes over
     if (beat.who[0] === name[0] && beat.who !== name) assert(Math.hypot(x - beat.at[0], y - beat.at[1]) > 1.2, `${beat.shot}: ${name} leaves the hitter room`);
   }
 });
+
+test("a ball with spin never drifts out and comes back on its way to the bounce", async () => {
+  const { sampleSegment } = await import("../../lib/padel/path.js");
+  for (const base of [...choreography, ...tieBreak]) for (const option of [{ id: "default", patch: {} }, ...(shotDecisions[base.contentKey]?.options ?? [])]) {
+    const b = { ...base, ...option.patch };
+    const pts = [{ p: b.at, z: b.z }, ...(b.win ?? b.via ?? [])];
+    for (let i = 1; i < pts.length; i++) if (pts[i].bend) {
+      const ys = Array.from({ length: 41 }, (_, j) => sampleSegment(pts[i - 1], pts[i], j / 40).y);
+      const steps = ys.slice(1).map((y, j) => Math.sign(y - ys[j]));
+      assert(steps.every((step) => step === steps[0]), `${base.contentKey}/${option.id} turns back sideways`);
+    }
+  }
+});
